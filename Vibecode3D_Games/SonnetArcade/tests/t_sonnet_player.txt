@@ -1,0 +1,38 @@
+-- The Sonnet Arcade opened the way the owner opens a game: Game_Player.exe SonnetArcade = game_launch's GL.Open,
+-- the Game Player's script and the generated Engine 1 library (no stand-ins). Each of the six cards, 60 frames.
+--   python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_GAMES/Vibecode3D_Games/SonnetArcade/tests/t_sonnet_player.txt
+local tP, tS, tErr, tN, tG, tState
+global gNoMouse
+put true into gNoMouse
+put "/home/igame3d/projects" into tP
+start using stack (tP & "/LIB_DEV/livecode/game_launch.livecodescript")
+put ck("game_launch loads", the result, empty) & return after tLog
+start using stack (tP & "/LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript")
+Loading.SetFolder tP & "/LIB_GAMES/Vibecode3D_Games/SonnetArcade/tests/_out_player"
+repeat for each item tG in "SonnetArcade,SonnetRain,SonnetPassword,SonnetGlaze,SonnetRuntime,SonnetSquad"
+   put ck(tG & " found in LIB_GAMES", GL.GameFile(tP, tG) ends with "/LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_" & tG & ".livecodescript", true) & return after tLog
+   put "Play" && tG into tS
+   get GL.Open(tP, tG, false)
+   put ck(tG & " opens", it, empty) & return after tLog
+   wait 120 milliseconds with messages
+   dispatch "Player.StopTimer" to stack tS
+   put 0 into tN
+   repeat until not Loading.Busy() or tN > 400
+      wait 15 milliseconds
+      dispatch "Player.Tick" to stack tS
+      dispatch "Player.StopTimer" to stack tS
+      add 1 to tN
+   end repeat
+   repeat 60 times
+      dispatch "Player.Tick" to stack tS
+      dispatch "Player.StopTimer" to stack tS
+   end repeat
+   put the uLastError of stack tS into tErr
+   put ck(tG & ": 60 frames, no error", tErr, empty) & return after tLog
+   if tG is "SonnetArcade" then
+      dispatch function "Arcade.State" to this card of stack tS
+      put "INFO arcade state: " & the result & return after tLog
+   end if
+   close stack tS
+end repeat
+return tLog
