@@ -431,7 +431,9 @@ on Hunter.Move
    put 0 into tS
    
    # Must escape the cursor lock, errors lock our focus in revEditorStack
-   if 65307 is among the items of tKeys then
+   # In the Game Player (it sets uScriptFile) Escape is its pause screen (Game.OnPause gives the mouse back):
+   # stopping here too ended the game under the pause screen (owner, 16 Dec 2026)
+   if 65307 is among the items of tKeys and the uScriptFile of (the long owner of me) is empty then
       Hunter.ReleaseMouse
       put true into bPaused
       put false into bPlaying
