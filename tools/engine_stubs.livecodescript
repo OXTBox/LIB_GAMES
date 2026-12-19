@@ -357,6 +357,11 @@ function Scene.Objects pMesh
    return tOut
 end Scene.Objects
 
+-- nothing is drawn here, so nothing is under a point
+function Scene.ObjectsAt pX, pY
+   return empty
+end Scene.ObjectsAt
+
 on Entity.SetMesh pId, pMesh
    local tLine, tOut, tFound
    if not Mesh.Has(pMesh) then return "Entity.SetMesh: no mesh" && pMesh
