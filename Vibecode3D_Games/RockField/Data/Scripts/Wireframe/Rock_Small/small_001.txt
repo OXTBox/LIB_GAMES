@@ -1,0 +1,5 @@
+-- Rock.Small
+-- a piece of a big rock: five sides
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Prism(5, pWidth / 2, pHeight)
+end Shape.Make

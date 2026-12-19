@@ -1,0 +1,5 @@
+-- Rock.Big
+-- a big rock: seven sides, seen from its edge
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Prism(7, pWidth / 2, pHeight)
+end Shape.Make
