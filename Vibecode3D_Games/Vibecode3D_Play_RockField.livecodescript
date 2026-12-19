@@ -52,10 +52,11 @@ on Rock.StartLevel pLevel
    put line pLevel of ("3,1.5,2" & cr & "4,1.9,2" & cr & "5,2.3,2" & cr & "5,2.7,3" & cr & "6,3.2,3") into tRow
    put item 3 of tRow into sSplit
    Scene.ClearAll
-   Mesh.Define "Rock.Ship", Mesh.Pyramid(3, 14, 30)
-   Mesh.Define "Rock.Big", Mesh.Prism(7, 40, 20)
-   Mesh.Define "Rock.Small", Mesh.Prism(5, 18, 14)
-   Mesh.Define "Rock.Shot", Mesh.Box(5, 5, 5)
+   -- what they look like: RockField/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); here only how big
+   Mesh.Define "Rock.Ship", Mesh.Drawn("Rock.Ship", 28, 30, 28)
+   Mesh.Define "Rock.Big", Mesh.Drawn("Rock.Big", 80, 20, 80)
+   Mesh.Define "Rock.Small", Mesh.Drawn("Rock.Small", 36, 14, 36)
+   Mesh.Define "Rock.Shot", Mesh.Drawn("Rock.Shot", 5, 5, 5)
    put empty into sRock
    put 0 into sRockN
    repeat with tN = 1 to item 1 of tRow

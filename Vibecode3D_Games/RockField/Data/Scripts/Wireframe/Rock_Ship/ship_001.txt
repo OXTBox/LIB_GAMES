@@ -1,0 +1,5 @@
+-- Rock.Ship
+-- the ship: a thin pyramid, its tip at the top (y is down) is the nose
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Pyramid(3, pWidth / 2, pHeight)
+end Shape.Make
