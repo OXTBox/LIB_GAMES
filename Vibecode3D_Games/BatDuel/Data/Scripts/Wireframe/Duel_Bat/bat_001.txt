@@ -1,0 +1,5 @@
+-- Duel.Bat
+-- both bats. pHeight is the game's: the bat is shorter at every level, and the ball bounces where it says
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

@@ -145,6 +145,11 @@ function Mesh.Merge pA, pB
    return pA
 end Mesh.Merge
 
+-- the drawing scripts are not read here
+function Mesh.Drawn pKind, pW, pH, pD
+   return Mesh.New()
+end Mesh.Drawn
+
 function MeshBox
    return Mesh.New()
 end MeshBox

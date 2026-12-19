@@ -53,9 +53,10 @@ on Duel.StartLevel pLevel
    put 0 into sYou
    put 0 into sCpu
    Scene.ClearAll
-   Mesh.Define "Duel.Bat", Mesh.Box(14, sBatH, 14)
-   Mesh.Define "Duel.Ball", Mesh.Box(16, 16, 16)
-   Mesh.Define "Duel.Edge", Mesh.Box(kRight - kLeft, 4, 4)
+   -- what they look like: BatDuel/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); the sizes are the rules' own
+   Mesh.Define "Duel.Bat", Mesh.Drawn("Duel.Bat", 14, sBatH, 14)
+   Mesh.Define "Duel.Ball", Mesh.Drawn("Duel.Ball", 16, 16, 16)
+   Mesh.Define "Duel.Edge", Mesh.Drawn("Duel.Edge", kRight - kLeft, 4, 4)
    get Entity.Spawn("Duel.Edge", 0, kTop - 10, kZ, "#2E6F8E")
    get Entity.Spawn("Duel.Edge", 0, kBottom + 10, kZ, "#2E6F8E")
    put 0 into sLY
