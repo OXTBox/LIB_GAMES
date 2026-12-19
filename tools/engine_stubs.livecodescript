@@ -405,6 +405,32 @@ function Entity.Get pId, pProp
    return gObjectTransforms[pId][pProp]
 end Entity.Get
 
+-- shapes (19 Dec 2026): remembered as written, nothing drawn, nothing checked
+on Entity.SetShape pWho, pShape
+   global gEntityShape
+   if pShape is empty then
+      delete variable gEntityShape[pWho]
+   else
+      put pShape into gEntityShape[pWho]
+   end if
+   return empty
+end Entity.SetShape
+
+function Entity.GetShape pWho
+   global gEntityShape
+   return gEntityShape[pWho]
+end Entity.GetShape
+
+on Entity.ClearShape pWho
+   global gEntityShape
+   if pWho is empty then
+      put empty into gEntityShape
+   else
+      delete variable gEntityShape[pWho]
+   end if
+   return empty
+end Entity.ClearShape
+
 -- effects (18 Dec 2026): remembered as written, nothing drawn, no settings checked
 on Entity.SetEffect pWho, pEffect, pSettings
    global gEntityFx
