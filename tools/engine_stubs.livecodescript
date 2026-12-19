@@ -400,6 +400,41 @@ function Entity.Get pId, pProp
    return gObjectTransforms[pId][pProp]
 end Entity.Get
 
+-- effects (18 Dec 2026): remembered as written, nothing drawn, no settings checked
+on Entity.SetEffect pWho, pEffect, pSettings
+   global gEntityFx
+   if pSettings is empty then
+      delete variable gEntityFx[pWho][pEffect]
+   else
+      put pSettings into gEntityFx[pWho][pEffect]
+   end if
+   return empty
+end Entity.SetEffect
+
+function Entity.GetEffect pWho, pEffect
+   global gEntityFx
+   return gEntityFx[pWho][pEffect]
+end Entity.GetEffect
+
+function Entity.ShownEffect pWho, pEffect
+   global gEntityFx
+   local tText
+   put gEntityFx[pWho][pEffect] into tText
+   if tText is empty and Scene.Has(pWho) then put gEntityFx["kind:" & gObjectTransforms[pWho]["mesh"]][pEffect] into tText
+   if tText is empty and (Scene.Has(pWho) or pWho begins with "kind:") then put gEntityFx["all"][pEffect] into tText
+   if tText is "off" then return empty
+   return tText
+end Entity.ShownEffect
+
+on Entity.ClearEffects pWho
+   global gEntityFx
+   if pWho is empty then
+      put empty into gEntityFx
+   else
+      delete variable gEntityFx[pWho]
+   end if
+end Entity.ClearEffects
+
 function Mesh.Has pName
    if pName is empty then return false
    return pName is among the keys of sMeshes
