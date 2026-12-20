@@ -55,9 +55,10 @@ on Wall.StartLevel pLevel
    put item 2 of tRow into sBatW
    put item 3 of tRow into tRows
    Scene.ClearAll
-   Mesh.Define "Wall.Bat", Mesh.Box(sBatW, 14, 14)
-   Mesh.Define "Wall.Ball", Mesh.Box(14, 14, 14)
-   Mesh.Define "Wall.Brick", Mesh.Box(kBrickW - 6, kBrickH - 6, 14)
+   -- what they look like: WallBreaker/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); here only how big
+   Mesh.Define "Wall.Bat", Mesh.Drawn("Wall.Bat", sBatW, 14, 14)
+   Mesh.Define "Wall.Ball", Mesh.Drawn("Wall.Ball", 14, 14, 14)
+   Mesh.Define "Wall.Brick", Mesh.Drawn("Wall.Brick", kBrickW - 6, kBrickH - 6, 14)
    put empty into sBrick
    put 0 into sBricksLeft
    repeat with tR = 1 to tRows

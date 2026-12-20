@@ -1,0 +1,5 @@
+-- Vine.Gem
+-- a gem
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Pyramid(4, pWidth / 2, pHeight)
+end Shape.Make

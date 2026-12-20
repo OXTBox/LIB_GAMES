@@ -1,0 +1,5 @@
+-- Vine.Floor
+-- every piece of floor before a pit (Vine.Floor1, Vine.Floor2 ...)
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

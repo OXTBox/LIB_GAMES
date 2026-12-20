@@ -1,0 +1,5 @@
+-- Vine.Rope
+-- the vine over the water, as long as the game swings it
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

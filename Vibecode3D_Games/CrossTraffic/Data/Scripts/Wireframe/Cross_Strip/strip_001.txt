@@ -1,0 +1,5 @@
+-- Cross.Strip
+-- a line across the road
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

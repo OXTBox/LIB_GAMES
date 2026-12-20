@@ -1,0 +1,5 @@
+-- Wall.Bat
+-- the bat. pWidth is the game's: the bat is narrower at every level, and the ball bounces where it says
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

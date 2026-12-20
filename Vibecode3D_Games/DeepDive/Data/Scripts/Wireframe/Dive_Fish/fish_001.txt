@@ -1,0 +1,5 @@
+-- Dive.Fish
+-- a fish: a thin pyramid, the game turns its tip to where it swims
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Pyramid(3, pWidth / 2, pHeight)
+end Shape.Make

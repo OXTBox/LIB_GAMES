@@ -66,10 +66,11 @@ on Vine.BuildScreen
    put item 4 of tRow into tGems
    put sLevel * 31 + sScreen * 17 into tSeed
    Scene.ClearAll
-   Mesh.Define "Vine.Runner", Mesh.Box(22, 46, 12)
-   Mesh.Define "Vine.Log", Mesh.Prism(8, 16, 30)
-   Mesh.Define "Vine.Gem", Mesh.Pyramid(4, 12, 18)
-   Mesh.Define "Vine.Rope", Mesh.Box(4, kVineLen, 4)
+   -- what they look like: VineRun/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); here only how big
+   Mesh.Define "Vine.Runner", Mesh.Drawn("Vine.Runner", 22, 46, 12)
+   Mesh.Define "Vine.Log", Mesh.Drawn("Vine.Log", 32, 30, 32)
+   Mesh.Define "Vine.Gem", Mesh.Drawn("Vine.Gem", 24, 18, 24)
+   Mesh.Define "Vine.Rope", Mesh.Drawn("Vine.Rope", 4, kVineLen, 4)
    -- the last pit of every second screen is water with a vine
    put (sScreen mod 2 = 0) into sHasVine
    put empty into sPit
@@ -79,7 +80,7 @@ on Vine.BuildScreen
       if sHasVine and tN = tPits then put 230 into tW
       put tX into sPit[tN]["x1"]
       put tX + tW into sPit[tN]["x2"]
-      Mesh.Define "Vine.Pit" & tN, Mesh.Box(tW, 60, 30)
+      Mesh.Define "Vine.Pit" & tN, Mesh.Drawn("Vine.Pit" & tN, tW, 60, 30)
       if tW > 100 then
          get Entity.Spawn("Vine.Pit" & tN, tX + tW / 2, kGround + 30, kZ, "cyan")
          put tX + tW / 2 into sVineX
@@ -118,13 +119,13 @@ on Vine.Floor
    repeat for each line tN in tKeys
       put sPit[tN]["x1"] - tFrom into tW
       if tW > 2 then
-         Mesh.Define "Vine.Floor" & tN, Mesh.Box(tW, 6, 30)
+         Mesh.Define "Vine.Floor" & tN, Mesh.Drawn("Vine.Floor" & tN, tW, 6, 30)
          get Entity.Spawn("Vine.Floor" & tN, tFrom + tW / 2, kGround + 3, kZ, "green")
       end if
       put sPit[tN]["x2"] into tFrom
    end repeat
    put kRight - tFrom into tW
-   Mesh.Define "Vine.FloorEnd", Mesh.Box(tW, 6, 30)
+   Mesh.Define "Vine.FloorEnd", Mesh.Drawn("Vine.FloorEnd", tW, 6, 30)
    get Entity.Spawn("Vine.FloorEnd", tFrom + tW / 2, kGround + 3, kZ, "green")
 end Vine.Floor
 

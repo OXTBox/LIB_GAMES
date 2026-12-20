@@ -1,0 +1,5 @@
+-- Wall.Brick
+-- a brick of the wall: the gap between two is left out by the game
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

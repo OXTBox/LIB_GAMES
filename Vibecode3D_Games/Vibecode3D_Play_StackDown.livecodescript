@@ -80,8 +80,9 @@ end Stack.StartLevel
 on Stack.Draw
    local tAt
    Scene.ClearAll
-   Mesh.Define "Stack.Block", Mesh.Box(kCell - 4, kCell - 4, 14)
-   Mesh.Define "Stack.Well", Mesh.Box(kCols * kCell + 8, kRows * kCell + 8, 4)
+   -- what they look like: StackDown/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); here only how big
+   Mesh.Define "Stack.Block", Mesh.Drawn("Stack.Block", kCell - 4, kCell - 4, 14)
+   Mesh.Define "Stack.Well", Mesh.Drawn("Stack.Well", kCols * kCell + 8, kRows * kCell + 8, 4)
    get Entity.Spawn("Stack.Well", 0, 0, kZ, "#2E6F8E")
    repeat for each key tAt in sWell
       get Entity.Spawn("Stack.Block", Stack.X(item 1 of tAt), Stack.Y(item 2 of tAt), kZ, sWell[tAt])

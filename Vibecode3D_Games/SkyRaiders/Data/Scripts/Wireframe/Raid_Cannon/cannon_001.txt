@@ -1,0 +1,5 @@
+-- Raid.Cannon
+-- the cannon: a pyramid, its tip at the top (y is down)
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Pyramid(4, pWidth / 2, pHeight)
+end Shape.Make

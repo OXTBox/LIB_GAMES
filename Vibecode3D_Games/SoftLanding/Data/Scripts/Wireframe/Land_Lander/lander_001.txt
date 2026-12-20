@@ -1,0 +1,5 @@
+-- Land.Lander
+-- the lander
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Pyramid(4, pWidth / 2, pHeight)
+end Shape.Make

@@ -1,0 +1,5 @@
+-- Vine.FloorEnd
+-- the piece of floor after the last pit
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

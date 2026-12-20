@@ -55,10 +55,11 @@ on City.StartLevel pLevel
    put item 3 of tRow into sBursts
    put item 4 of tRow into sRadius
    Scene.ClearAll
-   Mesh.Define "City.Block", Mesh.Box(70, 40, 20)
-   Mesh.Define "City.Streak", Mesh.Box(6, 18, 6)
-   Mesh.Define "City.Cross", Mesh.Prism(4, 14, 4)
-   Mesh.Define "City.Burst", Mesh.Prism(12, 10, 4)
+   -- what they look like: CityShield/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); here only how big
+   Mesh.Define "City.Block", Mesh.Drawn("City.Block", 70, 40, 20)
+   Mesh.Define "City.Streak", Mesh.Drawn("City.Streak", 6, 18, 6)
+   Mesh.Define "City.Cross", Mesh.Drawn("City.Cross", 28, 4, 28)
+   Mesh.Define "City.Burst", Mesh.Drawn("City.Burst", 20, 4, 20)
    -- the blocks still standing carry over from level to level
    repeat with tN = 1 to 6
       if pLevel = 1 then put true into sCity[tN]["up"]

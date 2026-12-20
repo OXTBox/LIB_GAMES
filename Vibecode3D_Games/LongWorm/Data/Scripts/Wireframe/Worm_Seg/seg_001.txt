@@ -1,0 +1,5 @@
+-- Worm.Seg
+-- a piece of the worm, its head too
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

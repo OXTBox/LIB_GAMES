@@ -66,10 +66,11 @@ on Dive.StartLevel pLevel
    put line pLevel of ("3,3,4,26" & cr & "4,3.6,5,24" & cr & "5,4.2,6,22" & cr & "6,4.8,7,20" & cr & "7,5.5,8,18") into tRow
    put Dive.LevelAir(pLevel) * 30 into sAirMax
    Scene.ClearAll
-   Mesh.Define "Dive.Diver", Mesh.Box(34, 16, 12)
-   Mesh.Define "Dive.Fish", Mesh.Pyramid(3, 14, 36)
-   Mesh.Define "Dive.Pearl", Mesh.Sphere(8, 4, 6)
-   Mesh.Define "Dive.Line", Mesh.Box(kRight - kLeft, 3, 3)
+   -- what they look like: DeepDive/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); here only how big
+   Mesh.Define "Dive.Diver", Mesh.Drawn("Dive.Diver", 34, 16, 12)
+   Mesh.Define "Dive.Fish", Mesh.Drawn("Dive.Fish", 28, 36, 28)
+   Mesh.Define "Dive.Pearl", Mesh.Drawn("Dive.Pearl", 16, 16, 16)
+   Mesh.Define "Dive.Line", Mesh.Drawn("Dive.Line", kRight - kLeft, 3, 3)
    get Entity.Spawn("Dive.Line", 0, kSurface, kZ, "cyan")
    get Entity.Spawn("Dive.Line", 0, kBed + 14, kZ, "#8A5A2A")
    -- each fish keeps to its own depth and crosses again and again

@@ -1,0 +1,5 @@
+-- Dive.Line
+-- the line of the water, and of the bed
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

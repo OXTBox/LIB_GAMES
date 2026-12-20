@@ -57,10 +57,11 @@ on Worm.StartLevel pLevel
    put item 3 of tRow into sLen
    put item 4 of tRow into tWalls
    Scene.ClearAll
-   Mesh.Define "Worm.Seg", Mesh.Box(kCell - 6, kCell - 6, 14)
-   Mesh.Define "Worm.Food", Mesh.Box(14, 14, 14)
-   Mesh.Define "Worm.Wall", Mesh.Box(kCell - 2, kCell - 2, 20)
-   Mesh.Define "Worm.Rim", Mesh.Box(kCols * kCell + 8, kRows * kCell + 8, 4)
+   -- what they look like: LongWorm/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); here only how big
+   Mesh.Define "Worm.Seg", Mesh.Drawn("Worm.Seg", kCell - 6, kCell - 6, 14)
+   Mesh.Define "Worm.Food", Mesh.Drawn("Worm.Food", 14, 14, 14)
+   Mesh.Define "Worm.Wall", Mesh.Drawn("Worm.Wall", kCell - 2, kCell - 2, 20)
+   Mesh.Define "Worm.Rim", Mesh.Drawn("Worm.Rim", kCols * kCell + 8, kRows * kCell + 8, 4)
    get Entity.Spawn("Worm.Rim", 0, 0, kZ, "#2E6F8E")
    -- walls: the same places every time for a level, never on the worm's row
    put empty into sWall

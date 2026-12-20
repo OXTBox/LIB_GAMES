@@ -1,0 +1,5 @@
+-- City.Cross
+-- the aim
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Prism(4, pWidth / 2, pHeight)
+end Shape.Make

@@ -1,0 +1,5 @@
+-- Stack.Well
+-- the well the pieces fall in
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

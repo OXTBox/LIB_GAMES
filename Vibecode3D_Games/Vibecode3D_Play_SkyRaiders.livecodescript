@@ -59,11 +59,12 @@ on Raid.StartLevel pLevel
    put item 3 of tRow into sBombChance
    put item 4 of tRow into tShields
    Scene.ClearAll
-   Mesh.Define "Raid.Raider", Mesh.Box(40, 24, 14)
-   Mesh.Define "Raid.Cannon", Mesh.Pyramid(4, 26, 30)
-   Mesh.Define "Raid.Shot", Mesh.Box(4, 16, 4)
-   Mesh.Define "Raid.Bomb", Mesh.Box(6, 12, 6)
-   Mesh.Define "Raid.Shield", Mesh.Box(70, 20, 14)
+   -- what they look like: SkyRaiders/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); here only how big
+   Mesh.Define "Raid.Raider", Mesh.Drawn("Raid.Raider", 40, 24, 14)
+   Mesh.Define "Raid.Cannon", Mesh.Drawn("Raid.Cannon", 52, 30, 52)
+   Mesh.Define "Raid.Shot", Mesh.Drawn("Raid.Shot", 4, 16, 4)
+   Mesh.Define "Raid.Bomb", Mesh.Drawn("Raid.Bomb", 6, 12, 6)
+   Mesh.Define "Raid.Shield", Mesh.Drawn("Raid.Shield", 70, 20, 14)
    put empty into sR
    put 0 into sLeftCount
    repeat with tR = 1 to tRows

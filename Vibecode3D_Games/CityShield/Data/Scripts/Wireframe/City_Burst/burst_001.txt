@@ -1,0 +1,5 @@
+-- City.Burst
+-- a burst: twelve sides
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Prism(12, pWidth / 2, pHeight)
+end Shape.Make

@@ -1,0 +1,5 @@
+-- Vine.Pit
+-- every pit (Vine.Pit1, Vine.Pit2 ...), also the wide one with water: pWidth is the jump
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Box(pWidth, pHeight, pDepth)
+end Shape.Make

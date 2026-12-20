@@ -1,0 +1,5 @@
+-- Dive.Pearl
+-- a pearl
+function Shape.Make pKind, pWidth, pHeight, pDepth
+   return Mesh.Sphere(pWidth / 2, 4, 6)
+end Shape.Make

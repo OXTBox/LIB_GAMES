@@ -56,9 +56,10 @@ on Cross.StartLevel pLevel
    put item 3 of tRow into tCars
    put 0 into sHome
    Scene.ClearAll
-   Mesh.Define "Cross.Walker", Mesh.Box(24, 30, 12)
-   Mesh.Define "Cross.Car", Mesh.Box(70, 30, 16)
-   Mesh.Define "Cross.Strip", Mesh.Box(kRight - kLeft, 4, 4)
+   -- what they look like: CrossTraffic/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); here only how big
+   Mesh.Define "Cross.Walker", Mesh.Drawn("Cross.Walker", 24, 30, 12)
+   Mesh.Define "Cross.Car", Mesh.Drawn("Cross.Car", 70, 30, 16)
+   Mesh.Define "Cross.Strip", Mesh.Drawn("Cross.Strip", kRight - kLeft, 4, 4)
    get Entity.Spawn("Cross.Strip", 0, Cross.Y(0) + kHop / 2, kZ, "green")
    get Entity.Spawn("Cross.Strip", 0, Cross.Y(sLanes + 1) - kHop / 2, kZ, "yellow")
    put empty into sCar
