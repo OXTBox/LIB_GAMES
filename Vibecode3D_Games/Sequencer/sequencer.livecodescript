@@ -799,8 +799,7 @@ end Term.RGB
 
 -------------------------------------------------------------------- the vector font
 
--- the engine's VectorText glyphs (4 x 6 grid, "xy" points, | between strokes) plus
--- the terminal characters it lacks: > < [ ] ? , ' " = _ % # * ( ) \ ;
+-- the line letters of all our programs (4 x 6 grid, "xy" points, | between strokes): LIB_FONT/Data/Scripts/GUI/Text/letters.txt
 -- pStyle: "bold" draws each stroke twice, one pixel apart; "wide" spreads the letters by
 -- half a character width (the owner, 13 Nov: city names hard to read)
 function Term.Points pText, pX, pY, pSize, pStyle
@@ -830,7 +829,16 @@ function Term.Points pText, pX, pY, pSize, pStyle
    return tPts
 end Term.Points
 
+-- the one table (LIB_FONT letters.txt), as the engine read it; an engine that has no such call: the copy built in here
 on Term.Font
+   local tErr
+   try
+      put VectorText.Table() into sFont
+   catch tErr
+      put empty into sFont
+   end try
+   if sFont is an array then exit Term.Font
+   -- LETTERS BEGIN (made by LIB_FONT/tools/sync_letters.py from its letters.txt: do not edit here)
    put "00 40 46 06 00|06 40" into sFont["0"]
    put "10 20 26|16 36" into sFont["1"]
    put "00 40 43 03 06 46" into sFont["2"]
@@ -891,4 +899,6 @@ on Term.Font
    put "30 11 15 36" into sFont["("]
    put "10 31 35 16" into sFont[")"]
    put "00 46" into sFont["\"]
+   put "46 11 20 31 04 05 16 26 44" into sFont["&"]
+   -- LETTERS END
 end Term.Font
