@@ -7,6 +7,8 @@
 ## CONTROLS  Right/Left (or D/A): drive on / back up    Space: jump (light gravity, it floats)
 ##           Mouse: the reticle aims the gun, click to fire    G / right button: grenade    Escape: pause
 ##           Stand still beside a fallen soldier to pick him up.
+## UNDER A MENU  that has "shots on" (Menu Screen Maker): the gun aims at the mouse and shoots the clicked words, the keys of the play
+##           go on driving, no soldier falls (Game.OnMenuAim, Game.OnMenuShot; ENGINE_CONTRACT.md). In the game itself nothing changes.
 ## RULES     a walker that reaches the buggy is run down (land on one to squash it), but the
 ##           bump throws a soldier off. A walker that reaches a fallen soldier takes him.
 ##           Bombers cross the sky and drop bombs: a bomb digs a crater in the hills (too
@@ -42,6 +44,9 @@ local sTower, sSnipe, sSnipeN, sNoSnipe, sBehind, sWarned  -- buildings, roof sn
 local sMove                                              -- how fast you drive this step
 local sWreck, sCrR, sCrD                                 -- kWreck now, and a crater's width and depth
 local sNade, sNadeN, sNadeT, sTestNade, sThrown          -- grenades in the air, their count, the wait
+
+local sAimAt, sWordShot, sClickFire          -- under a menu: the place aimed at (x,y as entities are placed), shots at its words
+local sHeld                                  -- under a menu: the gun has seen the button of this click
 
 constant kZ = 300            -- screen scale 300/z: 1 unit = 1 pixel
 constant kBase = 230
@@ -84,6 +89,10 @@ on Game.OnStart
    put false into sThrown
    put false into sFired
    put false into sNoSnipe
+   put empty into sAimAt
+   put empty into sWordShot
+   put false into sClickFire
+   put false into sHeld
    Squad.StartLevel 1
 end Game.OnStart
 
@@ -125,6 +134,7 @@ on Squad.StartLevel pLevel
    if sLives > item 3 of tRow then put item 3 of tRow into sLives
    put item 4 of tRow into sBonus
    put 1.6 + pLevel * 0.3 into sESpeed
+   Squad.WordShots true
    Scene.ClearAll
    Mesh.Define "Squad.Buggy", Squad.BuggyMesh()
    Mesh.Define "Squad.Wheel", Squad.WheelMesh()
@@ -429,11 +439,78 @@ function Squad.Pressed pCode, pKeys
    return pCode is among the items of pKeys and pCode is not among the items of sKeysWas
 end Squad.Pressed
 
+-------------------------------------------------------------------- under a menu (s1-34, 21 Dec 2026)
+
+-- the mouse over the menu, in pixels; empty: the player aims again
+on Game.OnMenuAim pX, pY
+   put Squad.ScreenPoint(pX, pY) into sAimAt
+   if sAimAt is empty then
+      put false into sClickFire
+      put false into sHeld
+   end if
+end Game.OnMenuAim
+
+-- shoot the word there, from the gun. The buggy drives on and the word stays: the shot flies over the screen, not over the course
+on Game.OnMenuShot pX, pY, pId
+   local tAt
+   put Squad.ScreenPoint(pX, pY) into tAt
+   if tAt is empty then
+      dispatch "Menu.ShotLands" to me with pId
+      exit Game.OnMenuShot
+   end if
+   put tAt into sAimAt
+   Squad.PlaceReticle sAimAt
+   Squad.WordShot kBuggyX + 46, kBase - sY - 62, tAt, pId
+end Game.OnMenuShot
+
+-- a click beside the words comes when the button goes up: the gun has fired while it was down (Squad.Aim), unless that was too quick
+on Game.OnClick pX, pY, pButton
+   if sAimAt is not empty and pButton is 1 and not sHeld then put true into sClickFire
+   put false into sHeld
+end Game.OnClick
+
+-- a shot at a word: there after 4 to 10 steps, straight
+on Squad.WordShot pFromX, pFromY, pAt, pId
+   local tA, tN
+   put max(4, min(10, round(sqrt((item 1 of pAt - pFromX) ^ 2 + (item 2 of pAt - pFromY) ^ 2) / 32))) into tN
+   put pFromX into tA["x"]
+   put pFromY into tA["y"]
+   put (item 1 of pAt - pFromX) / tN into tA["vx"]
+   put (item 2 of pAt - pFromY) / tN into tA["vy"]
+   put tN into tA["steps"]
+   put Entity.Spawn("Squad.Shot", pFromX, pFromY, kZ, "255,255,255") into tA["key"]
+   Entity.SetRotation tA["key"], 0, 0, atan2(tA["vy"], tA["vx"])
+   put tA into sWordShot[pId]
+   Sound.Play "PlayerLaser"
+end Squad.WordShot
+
+-- the shots at words, one step. pAll: a level begins, everything goes: they are there now
+on Squad.WordShots pAll
+   local tId, tKeys
+   if the number of elements of sWordShot is 0 then exit Squad.WordShots
+   put the keys of sWordShot into tKeys
+   repeat for each line tId in tKeys
+      add sWordShot[tId]["vx"] to sWordShot[tId]["x"]
+      add sWordShot[tId]["vy"] to sWordShot[tId]["y"]
+      subtract 1 from sWordShot[tId]["steps"]
+      if sWordShot[tId]["steps"] > 0 and pAll is not true then
+         Entity.SetPosition sWordShot[tId]["key"], sWordShot[tId]["x"], sWordShot[tId]["y"], kZ
+         next repeat
+      end if
+      if pAll is not true then FX.Sparks sWordShot[tId]["x"], sWordShot[tId]["y"], kZ, 12, "yellow"
+      Entity.Kill sWordShot[tId]["key"]
+      delete variable sWordShot[tId]
+      dispatch "Menu.ShotLands" to me with tId
+   end repeat
+end Squad.WordShots
+
 on Game.OnUpdate
    local tKeys, tMove, tJump, i
    put Squad.Keys() into tKeys
    add 1 to sTicks
+   Squad.WordShots
    if sOver then
+      if sAimAt is not empty then Squad.PlaceReticle sAimAt
       if Squad.Pressed(32, tKeys) or Squad.Pressed(65293, tKeys) then
          put 0 into sScore
          put 3 into sLives
@@ -610,7 +687,7 @@ on Squad.Enemies
       Entity.SetPosition sEnemy[tK]["key"], Squad.SX(tEX), kBase - Squad.H(tEX) - 2 * abs(sin(sTicks / 3 + tK)), kZ
       -- it reaches a fallen soldier
       repeat with i = 1 to 3
-         if sMan[i]["state"] is "down" and abs(sMan[i]["x"] - tEX) < 12 then
+         if sMan[i]["state"] is "down" and abs(sMan[i]["x"] - tEX) < 12 and sAimAt is empty then
             put "lost" into sMan[i]["state"]
             Entity.Kill sMan[i]["key"]
             put empty into sMan[i]["key"]
@@ -644,6 +721,7 @@ end Squad.Enemies
 -- a soldier goes over the side: a bump does it some of the time, a bomb always
 on Squad.ThrowOff pSure
    local i, tOn
+   if sAimAt is not empty then exit Squad.ThrowOff      -- under a menu nobody falls
    put empty into tOn
    repeat with i = 1 to 3
       if sMan[i]["state"] is "on" then put i & comma after tOn
@@ -719,15 +797,21 @@ on Squad.Aim
    else
       put sX + item 1 of tM - kBuggyX into sAimX
       put kBase - item 2 of tM into sAimH
-      Entity.SetPosition sRet, item 1 of tM * (kZ + kCamBack - 6) / (kZ + kCamBack), Squad.RetY(item 2 of tM), kZ - 6
-      Entity.SetRotation sRet, 0, 0, sTicks / 25
+      Squad.PlaceReticle tM
    end if
    if sFireT > 0 then subtract 1 from sFireT
-   if sAimX is not empty and sFireT <= 0 and Squad.MouseDown() then
+   if sAimAt is not empty and Squad.MouseDown() then put true into sHeld
+   if sAimX is not empty and sFireT <= 0 and (sClickFire or Squad.MouseDown()) then
       put 6 into sFireT
+      put false into sClickFire
       Squad.Fire
    end if
 end Squad.Aim
+
+on Squad.PlaceReticle pAt
+   Entity.SetPosition sRet, item 1 of pAt * (kZ + kCamBack - 6) / (kZ + kCamBack), Squad.RetY(item 2 of pAt), kZ - 6
+   Entity.SetRotation sRet, 0, 0, sTicks / 25
+end Squad.PlaceReticle
 
 -- the reticle stands 6 nearer than the buggy: on the same screen point as y at the buggy's depth
 function Squad.RetY pY
@@ -740,6 +824,7 @@ end Squad.RetY
 function Squad.MousePoint
    local tP, tErr, tM
    if sTestAim is not empty then return sTestAim
+   if sAimAt is not empty then return sAimAt
    if gNoMouse is true then return empty
    try
       put Engine.Mouse() into tM

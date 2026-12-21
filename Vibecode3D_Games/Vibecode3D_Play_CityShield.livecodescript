@@ -3,6 +3,8 @@
 ## Streaks fall on six city blocks; your bursts stop them. Spark's concept and level
 ## numbers (LIB_SPARK/arcade/out/11_City_Shield), script corrected by Claude.
 ## CONTROLS  arrows: move the aiming cross    Space: fire a burst there    Escape: pause
+## UNDER A MENU  that has "shots on" (Menu Screen Maker): the cross is at the mouse, a shot goes up from the nearest block to each
+##           clicked word (Game.OnMenuAim, Game.OnMenuShot; ENGINE_CONTRACT.md). In the game itself nothing changes.
 ## RULES     a burst grows for a second and destroys every streak inside it. Bursts
 ##           are counted: each level gives so many. A streak that lands takes its city
 ##           block. Survive the level's streaks to move on; no blocks left ends the
@@ -13,6 +15,8 @@ global bPaused, bPlaying
 
 local sCross, sAX, sAY, sCity, sStreak, sStreakN, sToCome, sNextAt, sBurst, sBurstN, sBursts
 local sLevel, sScore, sSpeed, sRadius, sT, sOver, sWon, sTestKeys, sHUDWas, sSpaceWas
+
+local sAimAt, sWordShot, sClickFire     -- under a menu: the place aimed at (x,y; empty: the player steers), shots at its words
 
 constant kZ = 600
 constant kLeft = -450
@@ -31,6 +35,9 @@ on Game.OnStart
    put 0 into sScore
    put false into sOver
    put false into sWon
+   put empty into sAimAt
+   put empty into sWordShot
+   put false into sClickFire
    put empty into sCity
    City.StartLevel 1
 end Game.OnStart
@@ -54,6 +61,7 @@ on City.StartLevel pLevel
    put item 2 of tRow into sSpeed
    put item 3 of tRow into sBursts
    put item 4 of tRow into sRadius
+   City.WordShots true
    Scene.ClearAll
    -- what they look like: CityShield/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); here only how big
    Mesh.Define "City.Block", Mesh.Drawn("City.Block", 70, 40, 20)
@@ -88,10 +96,88 @@ on City.TestKeys pKeys
    put pKeys into sTestKeys
 end City.TestKeys
 
+-------------------------------------------------------------------- under a menu (s1-34, 21 Dec 2026)
+
+-- the mouse over the menu, in pixels; empty: the player steers again
+on Game.OnMenuAim pX, pY
+   put City.AtScreen(pX, pY) into sAimAt
+   if sAimAt is empty then put false into sClickFire
+end Game.OnMenuAim
+
+-- shoot the word there: from the nearest block that stands (none: from the middle of the ground)
+on Game.OnMenuShot pX, pY, pId
+   local tAt, tN, tFrom
+   put City.AtScreen(pX, pY) into tAt
+   if tAt is empty then
+      dispatch "Menu.ShotLands" to me with pId
+      exit Game.OnMenuShot
+   end if
+   put tAt into sAimAt
+   repeat with tN = 1 to 6
+      if not sCity[tN]["up"] then next repeat
+      if tFrom is empty or abs(sCity[tN]["x"] - item 1 of tAt) < abs(tFrom - item 1 of tAt) then put sCity[tN]["x"] into tFrom
+   end repeat
+   if tFrom is empty then put 0 into tFrom
+   City.WordShot tFrom, kGround - 45, tAt, pId
+   Entity.SetPosition sCross, item 1 of tAt, item 2 of tAt, kZ
+end Game.OnMenuShot
+
+-- a click beside the words, while the mouse has the cross: a burst of the game's own there
+on Game.OnClick pX, pY, pButton
+   if sAimAt is not empty and pButton is 1 then put true into sClickFire
+end Game.OnClick
+
+-- the place on the game's level under a point of the screen (the camera looks straight at it: two known points tell)
+function City.AtScreen pX, pY
+   local tA, tB
+   if pX is not a number or pY is not a number then return empty
+   put Camera.WorldToScreen(0, 0, kZ) into tA
+   put Camera.WorldToScreen(100, 100, kZ) into tB
+   if tA is empty or tB is empty or item 1 of tA is item 1 of tB or item 2 of tA is item 2 of tB then return empty
+   return (pX - item 1 of tA) * 100 / (item 1 of tB - item 1 of tA) & comma & (pY - item 2 of tA) * 100 / (item 2 of tB - item 2 of tA)
+end City.AtScreen
+
+-- a shot at a word: there after 4 to 10 steps, straight
+on City.WordShot pFromX, pFromY, pAt, pId
+   local tA, tN
+   put max(4, min(10, round(sqrt((item 1 of pAt - pFromX) ^ 2 + (item 2 of pAt - pFromY) ^ 2) / 32))) into tN
+   put pFromX into tA["x"]
+   put pFromY into tA["y"]
+   put (item 1 of pAt - pFromX) / tN into tA["vx"]
+   put (item 2 of pAt - pFromY) / tN into tA["vy"]
+   put tN into tA["steps"]
+   put Entity.Spawn("City.Streak", pFromX, pFromY, kZ, "cyan") into tA["key"]
+   Entity.SetRotation tA["key"], 0, 0, atan2(tA["vx"], - tA["vy"])
+   put tA into sWordShot[pId]
+   Sound.Play "PlayerLaser"
+end City.WordShot
+
+-- the shots at words, one step. pAll: a level begins, everything goes: they are there now
+on City.WordShots pAll
+   local tId, tKeys
+   if the number of elements of sWordShot is 0 then exit City.WordShots
+   put the keys of sWordShot into tKeys
+   repeat for each line tId in tKeys
+      add sWordShot[tId]["vx"] to sWordShot[tId]["x"]
+      add sWordShot[tId]["vy"] to sWordShot[tId]["y"]
+      subtract 1 from sWordShot[tId]["steps"]
+      if sWordShot[tId]["steps"] > 0 and pAll is not true then
+         Entity.SetPosition sWordShot[tId]["key"], sWordShot[tId]["x"], sWordShot[tId]["y"], kZ
+         next repeat
+      end if
+      if pAll is not true then FX.Sparks sWordShot[tId]["x"], sWordShot[tId]["y"], kZ, 12, "yellow"
+      Entity.Kill sWordShot[tId]["key"]
+      delete variable sWordShot[tId]
+      dispatch "Menu.ShotLands" to me with tId
+   end repeat
+end City.WordShots
+
 on Game.OnUpdate
    local tKeys, tSpace, tN, tB, tTo, tD, tDX, tDY, tR, tHit, tUp, tList, tHitSound, tHitCity
    put City.Keys() into tKeys
    put (32 is among the items of tKeys) into tSpace
+   City.WordShots
+   if sAimAt is not empty then Entity.SetPosition sCross, item 1 of sAimAt, item 2 of sAimAt, kZ
    if sOver then
       if tSpace and sSpaceWas is not true then
          put 0 into sScore
@@ -102,12 +188,24 @@ on Game.OnUpdate
       put tSpace into sSpaceWas
       exit Game.OnUpdate
    end if
+   -- under a menu the mouse has the cross: no key moves it, a click fires, bursts are free, no streak takes a block
+   if sAimAt is not empty then
+      put empty into tKeys
+      put sClickFire into tSpace
+      put false into sClickFire
+      if tSpace then add 1 to sBursts
+   end if
    if (65361 is among the items of tKeys or 97 is among the items of tKeys) then subtract kAimSpeed from sAX
    if (65363 is among the items of tKeys or 100 is among the items of tKeys) then add kAimSpeed to sAX
    if (65362 is among the items of tKeys or 119 is among the items of tKeys) then subtract kAimSpeed from sAY
    if (65364 is among the items of tKeys or 115 is among the items of tKeys) then add kAimSpeed to sAY
    put max(kLeft, min(kRight, sAX)) into sAX
    put max(kTop, min(kGround - 60, sAY)) into sAY
+   if sAimAt is not empty then
+      -- also beyond where the keys can take it: the next key brings it back
+      put item 1 of sAimAt into sAX
+      put item 2 of sAimAt into sAY
+   end if
    Entity.SetPosition sCross, sAX, sAY, kZ
    if tSpace and sSpaceWas is not true and sBursts > 0 then
       subtract 1 from sBursts
@@ -177,7 +275,9 @@ on Game.OnUpdate
       if not tHit and sStreak[tN]["y"] >= kGround - 30 then
          put true into tHit
          put sStreak[tN]["to"] into tTo
-         if sCity[tTo]["up"] then
+         if sAimAt is not empty then
+            FX.Sparks sStreak[tN]["x"], sStreak[tN]["y"], kZ, 6, "cyan"
+         else if sCity[tTo]["up"] then
             put false into sCity[tTo]["up"]
             Entity.Kill sCity[tTo]["key"]
             FX.Sparks sCity[tTo]["x"], kGround - 20, kZ, 20, "red"

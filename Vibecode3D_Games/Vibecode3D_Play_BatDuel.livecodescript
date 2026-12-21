@@ -3,6 +3,8 @@
 ## Two bats and a ball. You hold the left edge, the computer the right. Spark's concept
 ## and level numbers (LIB_SPARK/arcade/out/01_Bat_Duel), script corrected by Claude.
 ## CONTROLS  Up/Down arrows: move your bat    Space: serve    Escape: pause
+## UNDER A MENU  that has "shots on" (Menu Screen Maker): your bat follows the mouse and throws a ball at each clicked word
+##           (Game.OnMenuAim, Game.OnMenuShot; ENGINE_CONTRACT.md). In the game itself nothing changes.
 ## RULES     the ball bounces off the top, the bottom and the bats; where it meets a
 ##           bat sets its angle. Past a bat is a point. First to the level's points
 ##           wins the level; lose a level and you play it again. 5 levels.
@@ -12,6 +14,9 @@ global bPaused, bPlaying
 
 local sBatL, sBatR, sBall, sLY, sRY, sBX, sBY, sDX, sDY, sServe
 local sLevel, sYou, sCpu, sSpeed, sCpuSpeed, sBatH, sToWin, sOver, sTestKeys, sHUDWas
+
+local sAimAt, sWordShot, sClickFire     -- under a menu: the place aimed at (x,y; empty: the player steers), shots at its words
+local sServeT                               -- under a menu: steps the ball has waited
 
 constant kZ = 600
 constant kLeft = -450
@@ -28,6 +33,10 @@ on Game.OnStart
    HUD.Clear
    Collision.ClearRules
    put false into sOver
+   put empty into sAimAt
+   put empty into sWordShot
+   put false into sClickFire
+   put 0 into sServeT
    Duel.StartLevel 1
 end Game.OnStart
 
@@ -52,6 +61,7 @@ on Duel.StartLevel pLevel
    put item 4 of tRow into sToWin
    put 0 into sYou
    put 0 into sCpu
+   Duel.WordShots true
    Scene.ClearAll
    -- what they look like: BatDuel/Data/Scripts/Wireframe/<Kind_Name>/ (19 Dec 2026); the sizes are the rules' own
    Mesh.Define "Duel.Bat", Mesh.Drawn("Duel.Bat", 14, sBatH, 14)
@@ -75,6 +85,7 @@ on Duel.Serve pDir
    put sSpeed * pDir into sDX
    put (random(5) - 3) * 1.2 into sDY
    put true into sServe
+   put 0 into sServeT
    put empty into sHUDWas
 end Duel.Serve
 
@@ -87,10 +98,91 @@ on Duel.TestKeys pKeys
    put pKeys into sTestKeys
 end Duel.TestKeys
 
+-------------------------------------------------------------------- under a menu (s1-34, 21 Dec 2026)
+
+-- the mouse over the menu, in pixels; empty: the player steers again
+on Game.OnMenuAim pX, pY
+   put Duel.AtScreen(pX, pY) into sAimAt
+   if sAimAt is empty then put false into sClickFire
+end Game.OnMenuAim
+
+-- shoot the word there: the bat is level with it at once (as far as it can go) and throws a ball
+on Game.OnMenuShot pX, pY, pId
+   local tAt
+   put Duel.AtScreen(pX, pY) into tAt
+   if tAt is empty then
+      dispatch "Menu.ShotLands" to me with pId
+      exit Game.OnMenuShot
+   end if
+   put tAt into sAimAt
+   put max(kTop + sBatH / 2, min(kBottom - sBatH / 2, item 2 of tAt)) into sLY
+   Entity.SetPosition sBatL, -kBatX, sLY, kZ
+   Duel.WordShot 15 - kBatX, sLY, tAt, pId
+end Game.OnMenuShot
+
+-- a click beside the words, while the mouse has the bat: it serves a waiting ball
+on Game.OnClick pX, pY, pButton
+   if sAimAt is not empty and sServe and pButton is 1 then put true into sClickFire
+end Game.OnClick
+
+-- the place on the game's level under a point of the screen (the camera looks straight at it: two known points tell)
+function Duel.AtScreen pX, pY
+   local tA, tB
+   if pX is not a number or pY is not a number then return empty
+   put Camera.WorldToScreen(0, 0, kZ) into tA
+   put Camera.WorldToScreen(100, 100, kZ) into tB
+   if tA is empty or tB is empty or item 1 of tA is item 1 of tB or item 2 of tA is item 2 of tB then return empty
+   return (pX - item 1 of tA) * 100 / (item 1 of tB - item 1 of tA) & comma & (pY - item 2 of tA) * 100 / (item 2 of tB - item 2 of tA)
+end Duel.AtScreen
+
+-- a shot at a word: there after 4 to 10 steps, straight
+on Duel.WordShot pFromX, pFromY, pAt, pId
+   local tA, tN
+   put max(4, min(10, round(sqrt((item 1 of pAt - pFromX) ^ 2 + (item 2 of pAt - pFromY) ^ 2) / 32))) into tN
+   put pFromX into tA["x"]
+   put pFromY into tA["y"]
+   put (item 1 of pAt - pFromX) / tN into tA["vx"]
+   put (item 2 of pAt - pFromY) / tN into tA["vy"]
+   put tN into tA["steps"]
+   put Entity.Spawn("Duel.Ball", pFromX, pFromY, kZ, "cyan") into tA["key"]
+   put tA into sWordShot[pId]
+   Sound.Play "Throw"
+end Duel.WordShot
+
+-- the shots at words, one step. pAll: a level begins, everything goes: they are there now
+on Duel.WordShots pAll
+   local tId, tKeys
+   if the number of elements of sWordShot is 0 then exit Duel.WordShots
+   put the keys of sWordShot into tKeys
+   repeat for each line tId in tKeys
+      add sWordShot[tId]["vx"] to sWordShot[tId]["x"]
+      add sWordShot[tId]["vy"] to sWordShot[tId]["y"]
+      subtract 1 from sWordShot[tId]["steps"]
+      if sWordShot[tId]["steps"] > 0 and pAll is not true then
+         Entity.SetPosition sWordShot[tId]["key"], sWordShot[tId]["x"], sWordShot[tId]["y"], kZ
+         next repeat
+      end if
+      if pAll is not true then FX.Sparks sWordShot[tId]["x"], sWordShot[tId]["y"], kZ, 12, "yellow"
+      Entity.Kill sWordShot[tId]["key"]
+      delete variable sWordShot[tId]
+      dispatch "Menu.ShotLands" to me with tId
+   end repeat
+end Duel.WordShots
+
 on Game.OnUpdate
-   local tKeys, tHalf, tAim
+   local tKeys, tHalf, tAim, tAgain
    put Duel.Keys() into tKeys
    put sBatH / 2 into tHalf
+   Duel.WordShots
+   if sAimAt is not empty then
+      -- under a menu the mouse has the bat, quicker than a key moves it; the ball is served by a click, or by itself after a second
+      put (32 is among the items of tKeys) into tAgain
+      put empty into tKeys
+      add max(-4 * kBatSpeed, min(4 * kBatSpeed, item 2 of sAimAt - sLY)) to sLY
+      if sServe then add 1 to sServeT
+      if (sOver and tAgain) or (sServe and (sClickFire or sServeT > 30)) then put 32 into tKeys
+      put false into sClickFire
+   end if
    if 65362 is among the items of tKeys then subtract kBatSpeed from sLY
    if 65364 is among the items of tKeys then add kBatSpeed to sLY
    put max(kTop + tHalf, min(kBottom - tHalf, sLY)) into sLY
@@ -148,7 +240,7 @@ on Game.OnUpdate
       Sound.Play "Pickup"
       Duel.Point -1
    else if sBX < kLeft - 20 then
-      add 1 to sCpu
+      if sAimAt is empty then add 1 to sCpu      -- under a menu nothing is lost
       Sound.Play "Hurt"
       Duel.Point 1
    end if
