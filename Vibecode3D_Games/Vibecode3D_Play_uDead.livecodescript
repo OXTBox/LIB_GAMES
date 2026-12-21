@@ -16,6 +16,9 @@
 ##           F follow me   H or Space hold   R rush (everyone hunts the nearest living)
 ##           Z zombie time (slow motion)   I help   L hide the HUD   Escape pause
 ##           J (cheat) the living drop dead
+## ROBOT     uDead.Run (the console, or ROBOT RUN on the pause screen): a robot plays the
+##           30 maps of 2009 in order, LivingInn to ArcadeTwoHard, rushing, then cheating.
+##           Its run gives the menus real levels, characters and high scores (s1-25).
 ## RULES     the living wake when they see or hear the dead. Unarmed ones run, some
 ##           fight with pipes and batons, some shoot, soldiers throw grenades, snipers
 ##           reach far. Anyone the dead kill gets up as one of them. A zombie shot down
@@ -80,10 +83,13 @@ local sDot, sDoorRed                        -- the red dots (one a zombie with a
 local sAmmo, sAmmoN, sFx, sFxN, sBlood, sStrobeAt, sStrobeOn, sNoiseAt, sEase
 local sSndShoot, sSndKill, sSndDown
 local sNades, sNextCheck, sCountZ, sCountH, sHUDWas, sMsg, sMsgUntil, sNextLevelAt
+local sRobot, sRobotRush, sRobotPhase, sRobotLiving, sRobotEaten, sRobotRun, sRobotRetry, sRunFile, sCharacter, sLastScore
+constant kRobotRush = 6        -- seconds the robot's dead rush before it cheats (s1-25)
 
 -------------------------------------------------------------------- engine hooks
 
 on Game.OnStart
+   local tErr
    focus on nothing          -- arrow keys belong to the game, never to a menu or a field
    Camera.Reset
    put Engine.Info("stepMS") into sStepMS
@@ -101,6 +107,12 @@ on Game.OnStart
       exit Game.OnStart
    end if
    uDead.MakeMeshes
+   if sCharacter is empty then
+      try
+         if "lib_config" is among the lines of the stacksInUse then put Config.Get("uDead", "character") into sCharacter
+      catch tErr
+      end try
+   end if
    if sLevel is not a number or sLevel < 1 then put 1 into sLevel
    if sLegacy is true and sLevel > the number of lines of sLevelNames then put 1 into sLevel
    uDead.StartLevel sLevel
@@ -120,6 +132,7 @@ on Game.OnUpdate
       uDead.StartLevel sLevel
       exit Game.OnUpdate
    end if
+   if sRobot is true then uDead.RobotStep
    if sState is "play" then
       put sStepMS / 1000 * sSpeed into tDT
       add tDT to sNow
@@ -2115,14 +2128,7 @@ on uDead.Keys
    if sState is not "play" then exit uDead.Keys
    if uDead.Pressed("h", tKeys) then uDead.SetMode "HOLD"
    if uDead.Pressed("f", tKeys) or uDead.Pressed("c", tKeys) then uDead.SetMode "FOLLOW"
-   if uDead.Pressed("r", tKeys) then
-      -- everyone not eating rushes, each after a moment of its own
-      put "RUSH" into sMode
-      repeat for each line tId in sZ
-         put sNow + random(50) / 100 into sE[tId]["rushAt"]
-      end repeat
-      uDead.Say "RUSH", 1.5
-   end if
+   if uDead.Pressed("r", tKeys) then uDead.Rush
    if uDead.Pressed("z", tKeys) then
       if sSpeed < 1 then
          put 1 into sSpeed
@@ -2137,6 +2143,16 @@ on uDead.Keys
       end repeat
    end if
 end uDead.Keys
+
+-- everyone not eating rushes, each after a moment of its own
+on uDead.Rush
+   local tId
+   put "RUSH" into sMode
+   repeat for each line tId in sZ
+      put sNow + random(50) / 100 into sE[tId]["rushAt"]
+   end repeat
+   uDead.Say "RUSH", 1.5
+end uDead.Rush
 
 -- HOLD or FOLLOW: every zombie drops what it was told (unless it is eating)
 on uDead.SetMode pMode
@@ -2456,6 +2472,305 @@ on uDead.CheckEnd
    end if
 end uDead.CheckEnd
 
+-------------------------------------------------------------------- the robot run and the menus (s1-25)
+-- The owner, 14 Dec 2026: "auto complete the whole game in one direction from living inn to arcade, this will give you levels,
+-- for character selection and high scores... fake it til we make it". uDead.Run plays the 30 maps of 2009 in order: each
+-- level the dead rush (R), and after sRobotRush seconds the robot cheats (J). Each level won is a line in the runs file
+-- (Documents/My Games/Vibecode3D/uDead/uDead_runs.txt), and the menus ask the game for what the runs reached:
+--   uDead.MenuList("level")        the maps reached, in play order (a pick plays it: the 2009 maps)
+--   uDead.MenuList("character")    the cast of those maps, by the 2008 model names (a pick: you lead as that one)
+--   uDead.MenuList("high score")   best first: the whole game's best run, then each map's best
+--   uDead.MenuList("score")        the last level's score
+-- The score is made up from the run, not from the 2009 game: 100 for each living the dead took before the cheat, 10 for
+-- each dead standing at the end, less 2 a second.
+
+-- start the robot (pRush: seconds of rushing before the cheat; empty: kRobotRush); "stop": stop it where it is
+on uDead.Run pRush
+   if pRush is "stop" then
+      put false into sRobot
+      uDead.Say "ROBOT STOPPED", 2
+      exit uDead.Run
+   end if
+   if pRush is not a number then put kRobotRush into pRush
+   put pRush into sRobotRush
+   put true into sLegacy
+   if sData is empty then uDead.LoadData
+   if sError is not empty then exit uDead.Run
+   put true into sRobot
+   put empty into sRobotPhase
+   put false into sRobotRetry
+   put uDead.Stamp() into sRobotRun
+   put 1 into sSpeed
+   put 1 into sLevel
+   put sTicks + 1 into sNextLevelAt
+   uDead.Say "ROBOT RUN: " & line 1 of sLevelNames & " TO " & line -1 of sLevelNames, 3
+end uDead.Run
+
+function uDead.Robot
+   return sRobot is true
+end uDead.Robot
+
+-- the date and time as "2026-12-20 19:05" (the run's name in the file)
+function uDead.Stamp
+   local tD
+   put the seconds into tD
+   convert tD to dateItems
+   return item 1 of tD & "-" & format("%02d", item 2 of tD) & "-" & format("%02d", item 3 of tD) && \
+         format("%02d", item 4 of tD) & ":" & format("%02d", item 5 of tD)
+end uDead.Stamp
+
+-- every step while the robot plays
+on uDead.RobotStep
+   local tId
+   if sNextLevelAt is not empty then exit uDead.RobotStep
+   switch sState
+      case "play"
+         if sRobotPhase is empty then
+            put "rush" into sRobotPhase
+            put 1 into sSpeed
+            uDead.Lists
+            uDead.Count
+            put sCountH into sRobotLiving
+            put 0 into sRobotEaten
+            uDead.Rush
+         else if sRobotPhase is "rush" and (sNow >= sRobotRush or sRobotRetry is true) then
+            put "cheat" into sRobotPhase
+            uDead.Lists
+            uDead.Count
+            put sRobotLiving - sCountH into sRobotEaten
+            repeat for each line tId in sH
+               uDead.KillHuman tId
+            end repeat
+         end if
+         break
+      case "won"
+         if sRobotPhase is "rush" then put sRobotLiving into sRobotEaten      -- every one taken without the cheat
+         uDead.RobotKeep
+         put empty into sRobotPhase
+         put false into sRobotRetry
+         if sLevel >= the number of lines of sLevelNames then
+            put false into sRobot
+            uDead.Say "ROBOT RUN DONE  " & sLevel & " MAPS  SCORE " & uDead.RunTotal(sRobotRun), 8
+            put empty into sHUDWas
+            exit uDead.RobotStep
+         end if
+         add 1 to sLevel
+         put sTicks + 2 into sNextLevelAt
+         break
+      case "lost"
+         -- the dead all fell: the same map again, cheating at once
+         put empty into sRobotPhase
+         put true into sRobotRetry
+         put sTicks + 2 into sNextLevelAt
+         break
+   end switch
+end uDead.RobotStep
+
+-- a level won by the robot: its line in the runs file
+-- run <tab> level <tab> map <tab> score <tab> living <tab> taken <tab> dead <tab> seconds <tab> who
+on uDead.RobotKeep
+   local tScore, tLine, tFile, tOld
+   put max(0, sRobotEaten * 100 + sCountZ * 10 - round(sNow) * 2) into tScore
+   put tScore into sLastScore
+   put sRobotRun & tab & sLevel & tab & sName & tab & tScore & tab & sRobotLiving & tab & sRobotEaten & tab & sCountZ & tab & \
+         round(sNow) & tab & uDead.Who() into tLine
+   put uDead.RunFile() into tFile
+   if tFile is empty then exit uDead.RobotKeep
+   put uDead.ReadRuns() into tOld
+   if tOld is empty then
+      put "# uDead robot runs (s1-25): a line a map won. run, level, map, score, living, taken before the cheat, dead at the end, seconds, who" & lf into tOld
+   else
+      put "# uDead robot runs (s1-25)" & lf & tOld & lf into tOld
+   end if
+   try
+      put textEncode(tOld & tLine & lf, "UTF-8") into url ("binfile:" & tFile)
+   catch tLine
+   end try
+end uDead.RobotKeep
+
+-- who played: the character picked, else ROBOT
+function uDead.Who
+   if sCharacter is not empty then return toUpper(sCharacter)
+   return "ROBOT"
+end uDead.Who
+
+-- tests: the runs file in a folder of their own
+on uDead.UseRunFile pFile
+   put pFile into sRunFile
+end uDead.UseRunFile
+
+-- Documents/My Games/Vibecode3D/uDead/uDead_runs.txt (what the program keeps by itself, the owner's rule of 19 Dec);
+-- beside LIB_CONFIG's folder when a test moved that one. Its folders are made when missing.
+function uDead.RunFile
+   local tBase, tPath, tPart, tErr
+   if sRunFile is not empty then return sRunFile
+   try
+      if "lib_config" is among the lines of the stacksInUse then put Config.Folder() into tBase
+   catch tErr
+   end try
+   if tBase ends with "/Config" then put char 1 to -8 of tBase into tBase
+   if tBase is empty then
+      put specialFolderPath("documents") into tBase
+      if tBase is empty then put $HOME into tBase
+      put tBase & "/My Games/Vibecode3D" into tBase
+   end if
+   set the itemDelimiter to "/"
+   put item 1 of tBase into tPath
+   repeat for each item tPart in item 2 to -1 of (tBase & "/uDead")
+      put "/" & tPart after tPath
+      if tPart is not empty and there is not a folder tPath then create folder tPath
+   end repeat
+   if there is not a folder tPath then return empty
+   return tPath & "/uDead_runs.txt"
+end uDead.RunFile
+
+-- the runs' lines (no "#" lines)
+function uDead.ReadRuns
+   local tFile, tText, tLine, tOut
+   put uDead.RunFile() into tFile
+   if tFile is empty or there is not a file tFile then return empty
+   put textDecode(url ("binfile:" & tFile), "UTF-8") into tText
+   replace numToChar(13) with empty in tText
+   repeat for each line tLine in tText
+      if tLine is empty or char 1 of tLine is "#" then next repeat
+      put tLine & cr after tOut
+   end repeat
+   delete the last char of tOut
+   return tOut
+end uDead.ReadRuns
+
+-- one run's score, all its maps
+function uDead.RunTotal pRun
+   local tLine, tSum
+   put 0 into tSum
+   set the itemDelimiter to tab
+   repeat for each line tLine in uDead.ReadRuns()
+      if item 1 of tLine is pRun then add item 4 of tLine to tSum
+   end repeat
+   return tSum
+end uDead.RunTotal
+
+-- the maps the runs reached, in play order
+function uDead.Reached
+   local tLine, tAt, tOut, i
+   set the itemDelimiter to tab
+   repeat for each line tLine in uDead.ReadRuns()
+      if item 2 of tLine is an integer then put item 3 of tLine into tAt[item 2 of tLine]
+   end repeat
+   repeat with i = 1 to 99
+      if tAt[i] is not empty then put tAt[i] & cr after tOut
+   end repeat
+   delete the last char of tOut
+   return tOut
+end uDead.Reached
+
+-- the cast of the maps reached: the 2008 model names, first met first (you, the box, left out)
+function uDead.Cast
+   local tMap, tStart, tN, tLine, tSeen, tOut, tName, k
+   if sData is empty then uDead.LoadData
+   repeat for each line tMap in uDead.Reached()
+      put lineOffset(cr & "LEVEL " & tMap & cr, cr & sData & cr) into tStart
+      if tStart = 0 then next repeat
+      put lineOffset("CAST ", sData, tStart) into tN
+      if tN = 0 then next repeat
+      add tStart to tN
+      set the itemDelimiter to "|"
+      repeat with k = 1 to word 2 of line tN of sData
+         put line tN + k of sData into tLine
+         if item 1 of tLine is "player" then next repeat
+         put item 6 of tLine into tName
+         replace "_" with space in tName
+         if tName is empty or tSeen[tName] is true then next repeat
+         put true into tSeen[tName]
+         put tName & cr after tOut
+      end repeat
+   end repeat
+   delete the last char of tOut
+   return tOut
+end uDead.Cast
+
+-- best first: the best whole run (when one reached the last map), then each map's best
+function uDead.HighScores
+   local tLine, tBest, tRuns, tRun, tOut, tMap, tLast, tShow
+   set the itemDelimiter to tab
+   put the number of lines of sLevelNames into tLast
+   repeat for each line tLine in uDead.ReadRuns()
+      put item 3 of tLine into tMap
+      if item 4 of tLine > tBest[tMap] or tBest[tMap] is empty then put item 4 of tLine into tBest[tMap]
+      add item 4 of tLine to tRuns[item 1 of tLine]["sum"]
+      if item 2 of tLine = tLast then put true into tRuns[item 1 of tLine]["done"]
+      put item 9 of tLine into tRuns[item 1 of tLine]["who"]
+   end repeat
+   repeat for each key tRun in tRuns
+      if tRuns[tRun]["done"] is true then put tRuns[tRun]["sum"] & tab & "WHOLE GAME  " & tRuns[tRun]["who"] & "  " & tRuns[tRun]["sum"] & cr after tOut
+   end repeat
+   repeat for each key tMap in tBest
+      put tBest[tMap] & tab & tMap & "  " & tBest[tMap] & cr after tOut
+   end repeat
+   delete the last char of tOut
+   sort lines of tOut descending numeric by item 1 of each
+   repeat for each line tLine in tOut
+      put item 2 of tLine & cr after tShow
+   end repeat
+   delete the last char of tShow
+   return tShow
+end uDead.HighScores
+
+-- the menus' lists (LIB_SCREENS: Player.MenuList asks the game first)
+function uDead.MenuList pKind
+   switch pKind
+      case "level"
+         return uDead.Reached()
+      case "character"
+         return uDead.Cast()
+      case "high score"
+         return uDead.HighScores()
+      case "score"
+         return sLastScore
+   end switch
+   return empty
+end uDead.MenuList
+
+-- a pick in a menu: a map reached (plays the 2009 maps from there), a character, the robot; the rest is not ours
+on uDead.MenuPick pId, pDo, pName
+   local tN, tErr
+   if pDo is "play level" then
+      if sData is empty then uDead.LoadData
+      put lineOffset(pName, sLevelNames) into tN
+      if tN > 0 and line tN of sLevelNames is pName then
+         put true into sLegacy
+         put false into sRobot
+         put tN into sLevel        -- the player's restart (Game.OnStart) starts sLevel
+         try
+            dispatch "Player.GoLevel" with tN
+            put it into tErr
+         catch tErr
+         end try
+         if tErr is not "handled" then uDead.TestLevel tN
+         exit uDead.MenuPick
+      end if
+   end if
+   if pId is "character" then
+      put pName into sCharacter
+      try
+         if "lib_config" is among the lines of the stacksInUse then Config.Set "uDead", "character", pName
+      catch tErr
+      end try
+      uDead.Say "YOU LEAD AS " & pName, 3
+      exit uDead.MenuPick
+   end if
+   if pId is "robot" then
+      if sRobot is true then
+         uDead.Run "stop"
+      else
+         uDead.Run
+      end if
+      if bPaused is true then dispatch "Player.TogglePause"
+      exit uDead.MenuPick
+   end if
+   pass uDead.MenuPick
+end uDead.MenuPick
+
 -- a short line in the middle of the screen, for pSeconds
 on uDead.Say pText, pSeconds
    put toUpper(pText) into sMsg
@@ -2467,13 +2782,17 @@ end uDead.Say
 on uDead.ShowHUD
    local tWords, tMid, tTips
    if sMsg is not empty and sTicks >= sMsgUntil then put empty into sMsg
-   put sName & "|" & sState & "|" & sMode & "|" & sCountZ & "|" & sCountH & "|" & sSpeed & "|" & sMsg & "|" & sHelp & "|" & sHideHUD into tWords
+   put sName & "|" & sState & "|" & sMode & "|" & sCountZ & "|" & sCountH & "|" & sSpeed & "|" & sMsg & "|" & sHelp & "|" & sHideHUD & "|" & sRobot into tWords
    if tWords is sHUDWas then exit uDead.ShowHUD
    put tWords into sHUDWas
    HUD.Clear
    if sHideHUD is true and sState is "play" then exit uDead.ShowHUD
    HUD.Set "uDead.Cross", "+", CenterX - 5, CenterY - 8, 14
-   HUD.Set "uDead.Title", "UDEAD  " & toUpper(sName) & "  LEVEL " & sLevel, gViewLeft + 20, gViewTop + 120, 12
+   if sRobot is true then
+      HUD.Set "uDead.Title", "UDEAD  " & toUpper(sName) & "  LEVEL " & sLevel & " OF " & the number of lines of sLevelNames & "   ROBOT RUN", gViewLeft + 20, gViewTop + 120, 12
+   else
+      HUD.Set "uDead.Title", "UDEAD  " & toUpper(sName) & "  LEVEL " & sLevel, gViewLeft + 20, gViewTop + 120, 12
+   end if
    HUD.Set "uDead.Count", "DEAD " & sCountZ & "   LIVING " & sCountH, gViewLeft + 20, gViewTop + 142, 16
    if sSpeed < 1 then
       HUD.Set "uDead.Mode", "ORDERS " & sMode & "   ZOMBIE TIME", gViewLeft + 20, gViewTop + 168, 12
