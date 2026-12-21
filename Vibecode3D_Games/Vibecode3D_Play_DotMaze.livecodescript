@@ -52,10 +52,7 @@ end Game.OnStart
 
 -- the dots' marker, set once at the start (what you set yourself in the Entity Editor comes after it and wins)
 command Maze.DotLook
-   global gMeshSwaps
    put Engine.Has("markers") into sMarkers
-   -- one drawing for all the dots: a model on the Shape tab would be ONE model for the whole maze, so that tab is locked for it
-   put true into gMeshSwaps["Maze.Dots"]
    if not sMarkers then exit Maze.DotLook
    Entity.SetGraphic "kind:Maze.Dots", "markerDrawn", true
    Entity.SetGraphic "kind:Maze.Dots", "markerFilled", true
