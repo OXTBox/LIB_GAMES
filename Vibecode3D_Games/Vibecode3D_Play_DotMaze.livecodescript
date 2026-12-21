@@ -6,17 +6,21 @@
 ## CONTROLS  arrows: choose a direction (you keep going until a wall)    Escape: pause
 ## RULES     a chaser on you costs a life; three lives. All dots: the next level,
 ##           with more and faster chasers. 5 levels.
+## THE DOTS  one drawing for all (the owner, 21 Dec 2026): a point where each dot is, and the graphic's marker
+##           (markerDrawn, markerPoints) is the dot's shape. Another shape: Entities... > Maze.Dots > Object > Shape
+##           (markers). Where markers are not drawn (xRay, Python) each dot is a small square of lines.
 ######################################################################################
 
 global bPaused, bPlaying
 
 local sMaze, sDot, sDots, sYou, sC, sR, sDC, sDR, sWantC, sWantR, sT
-local sChaser, sLevel, sLives, sScore, sYouEvery, sChaseEvery, sOver, sTestKeys, sHUDWas
+local sChaser, sLevel, sLives, sScore, sYouEvery, sChaseEvery, sOver, sTestKeys, sHUDWas, sMarkers
 
 constant kZ = 600
 constant kCell = 40
 constant kCols = 19
 constant kRows = 13
+constant kDotSize = 8          -- a dot's marker, in pixels
 
 on Game.OnStart
    focus on nothing          -- arrow keys belong to the game, never to a menu or a field
@@ -42,8 +46,47 @@ on Game.OnStart
          "#.##.###.#.###.##.#" & cr & \
          "#........#........#" & cr & \
          "###################" into sMaze
+   Maze.DotLook
    Maze.StartLevel 1
 end Game.OnStart
+
+-- the dots' marker, set once at the start (what you set yourself in the Entity Editor comes after it and wins)
+command Maze.DotLook
+   put Engine.Has("markers") into sMarkers
+   if not sMarkers then exit Maze.DotLook
+   Entity.SetGraphic "kind:Maze.Dots", "markerDrawn", true
+   Entity.SetGraphic "kind:Maze.Dots", "markerFilled", true
+   Entity.SetGraphic "kind:Maze.Dots", "markerShape", "square"
+   Entity.SetGraphic "kind:Maze.Dots", "markerSize", kDotSize
+end Maze.DotLook
+
+-- every dot that is left, as one mesh, made again when one is eaten. With markers: a line one unit long a dot (a line of no
+-- length is left out by the hidden line modes), the marker sits on it. Without: the four lines of a small square
+command Maze.BuildDots
+   local tMesh, tKey, tX, tY, tA
+   put Mesh.New() into tMesh
+   repeat for each key tKey in sDot
+      put Maze.X(item 1 of tKey) into tX
+      put Maze.Y(item 2 of tKey) into tY
+      if sMarkers then
+         Mesh.AddVertex tMesh, tX, tY, 0
+         put the result into tA
+         Mesh.AddVertex tMesh, tX + 1, tY, 0
+         Mesh.AddLine tMesh, tA, tA + 1
+      else
+         Mesh.AddVertex tMesh, tX - 3, tY - 3, -3
+         put the result into tA
+         Mesh.AddVertex tMesh, tX + 3, tY - 3, -3
+         Mesh.AddVertex tMesh, tX + 3, tY + 3, -3
+         Mesh.AddVertex tMesh, tX - 3, tY + 3, -3
+         Mesh.AddLine tMesh, tA, tA + 1
+         Mesh.AddLine tMesh, tA + 1, tA + 2
+         Mesh.AddLine tMesh, tA + 2, tA + 3
+         Mesh.AddLine tMesh, tA + 3, tA
+      end if
+   end repeat
+   Mesh.Define "Maze.Dots", tMesh
+end Maze.BuildDots
 
 function Maze.X pC
    return (pC - (kCols + 1) / 2) * kCell
@@ -77,7 +120,6 @@ on Maze.StartLevel pLevel
    put item 3 of tRow into sYouEvery
    Scene.ClearAll
    Mesh.Define "Maze.Wall", Mesh.Box(kCell - 4, kCell - 4, 16)
-   Mesh.Define "Maze.Dot", Mesh.Box(6, 6, 6)
    Mesh.Define "Maze.You", Mesh.Prism(8, 14, 12)
    Mesh.Define "Maze.Chaser", Mesh.Pyramid(4, 16, 22)
    put empty into sDot
@@ -87,11 +129,13 @@ on Maze.StartLevel pLevel
          if char tC of line tR of sMaze is "#" then
             get Entity.Spawn("Maze.Wall", Maze.X(tC), Maze.Y(tR), kZ, "#3F6FB0")
          else if char tC of line tR of sMaze is "." then
-            put Entity.Spawn("Maze.Dot", Maze.X(tC), Maze.Y(tR), kZ, "yellow") into sDot[tC & comma & tR]
+            put true into sDot[tC & comma & tR]
             add 1 to sDots
          end if
       end repeat
    end repeat
+   Maze.BuildDots
+   get Entity.Spawn("Maze.Dots", 0, 0, kZ, "yellow")
    put Entity.Spawn("Maze.You", 0, 0, kZ, "white") into sYou
    put empty into sChaser
    repeat with tN = 1 to item 1 of tRow
@@ -174,8 +218,8 @@ on Game.OnUpdate
       end if
       Entity.SetPosition sYou, Maze.X(sC), Maze.Y(sR), kZ
       if sDot[sC & comma & sR] is not empty then
-         Entity.Kill sDot[sC & comma & sR]
          delete variable sDot[sC & comma & sR]
+         Maze.BuildDots
          subtract 1 from sDots
          add 10 to sScore
          Sound.Play "Pickup"

@@ -95,3 +95,15 @@ right, the HUD layout. Nobody has played it, so "is it fun?" is open.
 
 Play it and tune (speeds, damage, level sizes); sounds; a walk cycle from LIB_MOCAP for the
 figures; the intro texts of the original as a Sequencer clip; the legacy maps on screen.
+
+## The robot run (s1-25, 20 Dec 2026, Opus 5.5)
+
+The owner, 14 Dec: "auto complete the whole game in one direction from living inn to arcade, this will give you levels, for
+character selection and high scores... fake it til we make it". `uDead.Run` (the console, or ROBOT RUN on uDead's pause screen)
+switches to the 2009 maps and plays them in order: on each map the dead rush (R) for 6 seconds (`uDead.Run 0`: none), then the
+robot cheats (J). A map the dead lose is played again, cheating at once. Each map won is a line in
+`Documents/My Games/Vibecode3D/uDead/uDead_runs.txt` (run, level, map, score, living, taken before the cheat, dead at the end,
+seconds, who). The score is made up, not the 2009 game's: 100 for each living taken before the cheat, 10 for each dead standing,
+less 2 a second. The menus (LIB_SCREENS) ask `uDead.MenuList`: level (maps reached), character (the cast of those maps by their
+2008 model names, you left out), high score (the whole run first, then each map's best), score (the last map's). A level picked
+plays that map; a character picked is kept (LIB_CONFIG "uDead") and named in the runs. Headless, a whole run is about 6900 steps.
