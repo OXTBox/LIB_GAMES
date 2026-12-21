@@ -217,6 +217,7 @@ on uDead.StartLevel pIndex
    HUD.Clear
    put empty into sHUDWas
    put pIndex into sLevel
+   put empty into sRobotPhase      -- the robot starts each map afresh (a Reset or a level pick in a run too)
    put empty into sPass
    put empty into sDoorAt
    put empty into sDoor
@@ -2510,13 +2511,13 @@ function uDead.Robot
    return sRobot is true
 end uDead.Robot
 
--- the date and time as "2026-12-20 19:05" (the run's name in the file)
+-- the date and time as "2026-12-20 19:05:42" (the run's name in the file: two runs never share one)
 function uDead.Stamp
    local tD
    put the seconds into tD
    convert tD to dateItems
    return item 1 of tD & "-" & format("%02d", item 2 of tD) & "-" & format("%02d", item 3 of tD) && \
-         format("%02d", item 4 of tD) & ":" & format("%02d", item 5 of tD)
+         format("%02d", item 4 of tD) & ":" & format("%02d", item 5 of tD) & ":" & format("%02d", item 6 of tD)
 end uDead.Stamp
 
 -- every step while the robot plays
@@ -2577,11 +2578,8 @@ on uDead.RobotKeep
    put uDead.RunFile() into tFile
    if tFile is empty then exit uDead.RobotKeep
    put uDead.ReadRuns() into tOld
-   if tOld is empty then
-      put "# uDead robot runs (s1-25): a line a map won. run, level, map, score, living, taken before the cheat, dead at the end, seconds, who" & lf into tOld
-   else
-      put "# uDead robot runs (s1-25)" & lf & tOld & lf into tOld
-   end if
+   if tOld is not empty then put lf after tOld
+   put "# uDead robot runs (s1-25): a line a map won. run, level, map, score, living, taken before the cheat, dead at the end, seconds, who" & lf before tOld
    try
       put textEncode(tOld & tLine & lf, "UTF-8") into url ("binfile:" & tFile)
    catch tLine
@@ -2692,6 +2690,7 @@ end uDead.Cast
 -- best first: the best whole run (when one reached the last map), then each map's best
 function uDead.HighScores
    local tLine, tBest, tRuns, tRun, tOut, tMap, tLast, tShow
+   if sData is empty then uDead.LoadData
    set the itemDelimiter to tab
    put the number of lines of sLevelNames into tLast
    repeat for each line tLine in uDead.ReadRuns()
