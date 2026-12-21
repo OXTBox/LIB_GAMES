@@ -20,7 +20,7 @@ constant kCell = 40
 constant kAgentSpeed = 0.125      -- cells a step
 constant kMaze = "###################|#P.......#.......G#|#.##.###.#.###.##.#|#o...............o#|#.##.#.#####.#.##.#|#....#...#...#....#|####.###.#.###.####|#.......E E.......#|#.##.#.#####.#.##.#|#o.#.....E.....#.o#|##.#.#.#####.#.#.##|#....#...#...#....#|###################"
 constant kNames = "PROMPT,GLAZE"
-constant kColors = "#FF5050,#40FF80"
+constant kColors = "#40E0FF,#FF60D0"     -- PROMPT blue, GLAZE pink, as in their other games (the owner, 21 Dec 2026)
 
 on Game.OnStart
    focus on nothing          -- arrow keys belong to the game, never to a menu or a field
@@ -431,7 +431,7 @@ on Maze.Touches
             else
                put 180 into sFoe[n]["charm"]
                Sound.Play "Zap"
-               Maze.Recolor n, "#40FF80"
+               Maze.Recolor n, item 2 of kColors      -- charmed: GLAZE's colour
                add 50 to sScore
             end if
             Maze.PolyStrike

@@ -35,3 +35,10 @@ Notes
   33 ms gets the full 30.
 - The marker-instance idea (`Dots.Set`, points = where, markerPoints = the shape) is a contract change
   and waits for the owner's word (`LIB_LLMOUT/Sonnet/HANDOFF_NEXT.md`).
+
+## 21 Dec 2026: Dot Maze's dots are markers (the owner: "a single graphic with points where the dots would be")
+`Vibecode3D_Play_DotMaze.livecodescript` itself: the 120 dot boxes are one mesh with a point a dot, drawn by the graphic's marker
+(`Entity.SetGraphic "kind:Maze.Dots", "markerDrawn", true`, in the contract since 18 Dec, so `Dots.Set` is not needed). Headless,
+one drawing by the Game Player: **48 ms before, 27 ms now** (both engines, 40 drawings, twice). The walls are still 136 boxes.
+Not measured in a window. Where markers are not drawn (`Engine.Has("markers")` is false: xRay, Python, the Maker's
+picture) each dot is the 4-line square of step 2. Another shape for the dots: Entities... > Maze.Dots > Object > Shape.
