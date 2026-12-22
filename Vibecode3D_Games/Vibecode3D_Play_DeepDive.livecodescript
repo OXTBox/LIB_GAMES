@@ -8,7 +8,10 @@
 ##           take it. A fish, or no air, costs a life; three lives. All the pearls:
 ##           the next level, with more and faster fish and less air. 5 levels.
 ## PREFERENCES (p1-19, 23 Nov 2026; the tester: "too much oxygen, not enough danger; a demo, so
-##           let the player set it"). Paused (P or Escape) a small panel shows two sliders:
+##           let the player set it"). In the Game Player and the xRay bench (21 Dec 2026, the owner: "needs to
+##           be arrived at by a pause menu option"): Escape or P, PREFERENCES on the pause screen
+##           (LIB_SCREENS Data/GUI/Menus/DeepDive_pause.txt), Left / Right step them (Game.OnSetting).
+##           Elsewhere, paused (P or Escape) a small panel shows two sliders:
 ##           MOST AIR = seconds of air on level 1 (each level after: 2 less, never under 6)
 ##           DANGER   = fish speed in percent of Spark's table
 ##           Old values: air 26 s, danger 100 %. New defaults: air 18 s, danger 130 %.
@@ -256,7 +259,8 @@ end Dive.SetDanger
 -- P pauses and goes on, through the host: the Game Player (Player.TogglePause) or the
 -- Vibecode3D app (Game.Pause / ResumeGame). Either way Game.OnPause / Game.OnResume follow.
 on Dive.TogglePause
-   dispatch "Player.TogglePause" to me
+   -- with the pause screen, as Escape (21 Dec 2026)
+   dispatch "Player.TogglePause" to me with true
    if it is "handled" then exit Dive.TogglePause
    if bPaused is true then
       dispatch "ResumeGame" to me
@@ -275,8 +279,32 @@ on keyDown pKey
 end keyDown
 
 on Game.OnPause
+   -- a host with a pause screen from a menu file has PREFERENCES there (21 Dec 2026): no panel over it
+   if Dive.HostMenus() then exit Game.OnPause
    Dive.ShowPrefs
 end Game.OnPause
+
+-- true in the Game Player and the xRay bench (they show DeepDive_pause.txt; it has the preferences)
+function Dive.HostMenus
+   dispatch function "Player.TitleShown" to me
+   if it is "handled" then return true
+   dispatch function "xbTitleShown" to me
+   return it is "handled"
+end Dive.HostMenus
+
+-- the pause screen's PREFERENCES page: "set: game:air" / "set: game:danger" (the host asks, LIB_ig3d ENGINE_CONTRACT.md)
+function Game.OnSetting pName, pStep
+   Dive.PrefsInit
+   switch pName
+      case "air"
+         if pStep is a number and pStep is not 0 then Dive.SetMostAir gDiveMostAir + 2 * pStep
+         return gDiveMostAir && "s"
+      case "danger"
+         if pStep is a number and pStep is not 0 then Dive.SetDanger gDiveDanger + 10 * pStep
+         return gDiveDanger && "%"
+   end switch
+   return empty
+end Game.OnSetting
 
 on Game.OnResume
    Dive.HidePrefs
