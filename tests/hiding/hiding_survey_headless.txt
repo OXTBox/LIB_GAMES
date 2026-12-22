@@ -23,6 +23,8 @@ start using stack (tP & "LIB_CONFIG/livecode/lib_config.livecodescript")
 if there is not a folder (tP & "LIB_GAMES/tests/hiding/_out") then create folder (tP & "LIB_GAMES/tests/hiding/_out")
 Config.UseFolder tP & "LIB_GAMES/tests/hiding/_out/" & $HIDE_GAME
 try
+   -- $HIDE_BLD: another building tool, loaded first (the game then keeps it): the old one, for same_picture.sh --tool
+   if $HIDE_BLD is not empty then start using stack $HIDE_BLD
    set the randomSeed to 4242
    dispatch "Player.Start" to tS
    dispatch "Player.StopTimer" to tS
@@ -84,7 +86,7 @@ function H.Points
    end repeat
    return tN
 end H.Points
--- every point drawn, each once, sorted: the same lines give the same text whatever their order
+-- every segment drawn, by graphic: the same lines give the same text whatever their order
 function H.Picture
    local tLine, tBuf, tAll, tK
    global gSceneObjects
@@ -93,10 +95,32 @@ function H.Picture
       RenderMeshInto word 1 of tLine, word 2 of tLine, "g", tBuf, true
    end repeat
    repeat for each key tK in tBuf
-      put tBuf[tK] & cr after tAll
+      put tK & cr & H.Segments(tBuf[tK]) & cr after tAll
    end repeat
-   split tAll by cr as set
-   put the keys of tAll into tAll
+   put the number of lines of tAll into tK
    sort lines of tAll
    return tAll
 end H.Picture
+-- the lines drawn as a set of segments "x,y|x,y" (each end order and the drawing order do not count): a stroke is
+-- consecutive points, strokes are split by an empty line
+function H.Segments pPts
+   local tLine, tPrev, tSet, tOut
+   put empty into tPrev
+   repeat for each line tLine in pPts
+      if tLine is empty then
+         put empty into tPrev
+         next repeat
+      end if
+      if tPrev is not empty then
+         if tPrev < tLine then
+            put true into tSet[tPrev & "|" & tLine]
+         else
+            put true into tSet[tLine & "|" & tPrev]
+         end if
+      end if
+      put tLine into tPrev
+   end repeat
+   put the keys of tSet into tOut
+   sort lines of tOut
+   return tOut
+end H.Segments

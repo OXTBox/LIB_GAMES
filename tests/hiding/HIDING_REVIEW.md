@@ -41,11 +41,13 @@ November. In xRay hidden lines cost ~1-1.5 ms.
   nothing new.
 - `xt3D_Raylib_Livecode_Bridge/tests/hiding_buildings_bench_headless.txt`: xRay fills every kind of building (stand-in
   xt3d_ calls count the triangles), a gable house 16 triangles, an open grid none.
-- `LIB_GAMES/tests/hiding/same_picture.sh GAME`: with Hiding off the game draws the same picture as its script on main
-  (fixed random seed): BlockCityHustle, FareDash, uDead pass.
-- `LIB_GAMES/tests/hiding/udead_solid_walls_headless.txt`: wire walls when off, solid when on, back when off again.
-- Older ones: t54 culling passes; pick_games / shape_games on DeadDays and MeadowMarsh: no failures. t34 and t56 throw
-  on main as well (ISSUES 0011, before this work).
+- `LIB_GAMES/tests/hiding/same_picture.sh GAME` / `--tool GAME`: with Hiding off the game draws the same segments as its
+  script (or the building tool) on main, fixed random seed: BlockCityHustle, FareDash, uDead, DeadDays, MeadowMarsh pass.
+  Shown able to fail: a broken copy of the tool gives another fingerprint.
+- `LIB_GAMES/tests/hiding/udead_solid_walls_headless.txt`: wire walls when off, solid when on, back when off again; every
+  solid chunk closed, those in sight 112 -> 64 points with back faces hidden.
+- Older ones: t54 culling passes; pick_games / shape_games on DeadDays and MeadowMarsh: no failures. t55 culling demo
+  passes (seen but not drawn 0). t34 throws on main as well (ISSUES 0011); t56 too (ISSUES 0072: its stack was removed).
 
 ## Left for the owner (not built)
 - **LIB_CITY / City Editor**: buildings are 8 edges with no footprint on purpose (speed: the cost follows points), all
@@ -57,4 +59,4 @@ November. In xRay hidden lines cost ~1-1.5 ms.
   and doors (Bld.P* parts are flat frames on the walls). They do not change with Hiding.
 - **CorridorLab, Thrmnlra**: draw without scene objects (raycaster, text): nothing for Hiding.
 - **TabletopRacers**: mode 3 takes 120 ms a frame (10 ms off): worth a look if he uses Hiding there.
-- Not seen in a real window, in either engine.
+- Not seen in a real window. The Python window played DeadDays at mode 3 (no errors; houses without their far sides).

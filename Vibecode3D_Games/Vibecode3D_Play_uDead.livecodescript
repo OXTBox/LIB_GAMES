@@ -925,7 +925,8 @@ end uDead.BuildSolids
 -- walls hide their far side and what stands behind them, in both engines.
 on uDead.ShowChunks
    local tName, tDX, tDZ, tNear, tSolid, tList, tAt
-   put (Cull.Mode() >= 1 and sSolidList is not empty) into tSolid
+   global gCullMode
+   put (gCullMode is a number and gCullMode >= 1 and sSolidList is not empty) into tSolid
    if tSolid is not (sWallsSolid is true) then
       repeat for each key tName in sChunkKey
          if sChunkKey[tName] is not empty then Entity.Kill sChunkKey[tName]
