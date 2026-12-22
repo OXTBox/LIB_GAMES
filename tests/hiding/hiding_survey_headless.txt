@@ -1,0 +1,80 @@
+-- hl-01 survey: one game ($HIDE_GAME), no window, started and stepped; then what Hiding does to it:
+-- its meshes (closed / open faces / lines only) and the line points drawn with gCullMode 0, 1, 2, 3.
+-- Read-only: nothing is changed. Run by hiding_survey.sh.
+local tP, tS, tErr, tLine, tGeo, tM, tKinds, tUse, tClosed, tOpen, tWire, tHand, tMode, tPts, tMs, tObj
+global gNoMouse, gSceneObjects, gMeshCache, gCullMode
+put true into gNoMouse
+put $HOME & "/projects/" into tP
+start using stack (tP & "xt3D_Raylib_Livecode_Bridge/testbench/vibe_engine_xt3d.livecodescript")
+create invisible stack "Play G"
+set the script of stack "Play G" to textDecode(url ("binfile:" & tP & "LIB_DEV/livecode/game_player.livecodescript"), "UTF-8")
+set the script of card 1 of stack "Play G" to textDecode(url ("binfile:" & tP & "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_" & $HIDE_GAME & ".livecodescript"), "UTF-8")
+put "compile:" && the result & return into tLog
+set the uScriptFile of stack "Play G" to tP & "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_" & $HIDE_GAME & ".livecodescript"
+set the uGame of stack "Play G" to $HIDE_GAME
+set the uLevels of stack "Play G" to 0
+set the rect of stack "Play G" to "0,0,900,600"
+put the long id of stack "Play G" into tS
+set the defaultStack to "Play G"
+start using stack (tP & "LIB_CONFIG/livecode/lib_config.livecodescript")
+if there is not a folder (tP & "LIB_GAMES/tests/hiding/_out") then create folder (tP & "LIB_GAMES/tests/hiding/_out")
+Config.UseFolder tP & "LIB_GAMES/tests/hiding/_out/" & $HIDE_GAME
+try
+   dispatch "Player.Start" to tS
+   dispatch "Player.StopTimer" to tS
+   try
+      Loading.Stop
+   end try
+   repeat 30 times
+      dispatch "Game.OnUpdate" to card 1 of stack "Play G"
+   end repeat
+   Scene.SetReveal
+   dispatch "Player.Draw" to tS
+   put 0 into tObj
+   repeat for each line tLine in gSceneObjects
+      add 1 to tObj
+      add 1 to tUse[word 1 of tLine]
+   end repeat
+   repeat for each key tGeo in tUse
+      get Mesh.Get(tGeo)
+      Mesh.CullBuild tGeo
+      put gMeshCache[tGeo] into tM
+      if tM["faces"] is empty then
+         if tM["edgesFromFaces"] is false then put tGeo & "x" & tUse[tGeo] & " " after tHand
+         else put tGeo & "x" & tUse[tGeo] & " " after tWire
+      else if tM["closed"] is true then
+         put tGeo & "x" & tUse[tGeo] & " " after tClosed
+      else
+         put tGeo & "x" & tUse[tGeo] & "(" & tM["cfCount"] & "/" & the number of lines of tM["faces"] & ")" & " " after tOpen
+      end if
+   end repeat
+   put "objects:" && tObj & return after tLog
+   put "closed:" && tClosed & return after tLog
+   put "open faces (closed faces/all):" && tOpen & return after tLog
+   put "lines only:" && tWire & return after tLog
+   put "hand edges:" && tHand & return after tLog
+   repeat for each item tMode in "0,1,2,3"
+      put tMode into gCullMode
+      put the milliseconds into tMs
+      put H.Points() into tPts
+      put "mode" && tMode & ":" && tPts && "points," && (the milliseconds - tMs) && "ms" & return after tLog
+   end repeat
+   put 0 into gCullMode
+catch tErr
+   put "FAIL threw" && line 1 to 4 of tErr after tLog
+end try
+return tLog
+--HANDLERS--
+function H.Points
+   local tLine, tBuf, tN, tK
+   global gSceneObjects
+   Render.BeginFrame
+   repeat for each line tLine in gSceneObjects
+      RenderMeshInto word 1 of tLine, word 2 of tLine, "g", tBuf, true
+   end repeat
+   put 0 into tN
+   repeat for each key tK in tBuf
+      add the number of lines of tBuf[tK] to tN
+   end repeat
+   return tN
+end H.Points
