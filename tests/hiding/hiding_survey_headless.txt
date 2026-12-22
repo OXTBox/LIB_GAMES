@@ -6,7 +6,13 @@ local tFile, tP, tS, tErr, tLine, tGeo, tM, tKinds, tUse, tClosed, tOpen, tWire,
 global gNoMouse, gSceneObjects, gMeshCache, gCullMode
 put true into gNoMouse
 put $HOME & "/projects/" into tP
-start using stack (tP & "xt3D_Raylib_Livecode_Bridge/testbench/vibe_engine_xt3d.livecodescript")
+-- $HIDE_ENGINE: another engine file (the one on master, to see what a change to the engine did). Put it BESIDE the
+-- real one in testbench/: the engine finds files from where it lies, a copy elsewhere draws some games differently
+if $HIDE_ENGINE is not empty then
+   start using stack $HIDE_ENGINE
+else
+   start using stack (tP & "xt3D_Raylib_Livecode_Bridge/testbench/vibe_engine_xt3d.livecodescript")
+end if
 create invisible stack "Play G"
 set the script of stack "Play G" to textDecode(url ("binfile:" & tP & "LIB_DEV/livecode/game_player.livecodescript"), "UTF-8")
 put tP & "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_" & $HIDE_GAME & ".livecodescript" into tFile

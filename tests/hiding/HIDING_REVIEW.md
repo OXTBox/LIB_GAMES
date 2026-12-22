@@ -46,6 +46,11 @@ November. In xRay hidden lines cost ~1-1.5 ms.
   Shown able to fail: a broken copy of the tool gives another fingerprint.
 - `LIB_GAMES/tests/hiding/udead_solid_walls_headless.txt`: wire walls when off, solid when on, back when off again; every
   solid chunk closed, those in sight 112 -> 64 points with back faces hidden.
+- Every game again after the change: `survey_table_after_2026-12-21.txt` (the random seed is fixed since; the first table
+  had none, so some games show other objects). Games other than the five: the same numbers with the old and the new engine
+  (checked on CoastRoad, DodgeTunnel, BigBallOfVectors, VectorBlobApocalypse with $HIDE_ENGINE): the new rule only
+  touches lines lying on closed faces.
+- t116 (uDead robot run), t37, t51, t66 (editor, building tool), t70 on the five games: pass.
 - Older ones: t54 culling passes; pick_games / shape_games on DeadDays and MeadowMarsh: no failures. t55 culling demo
   passes (seen but not drawn 0). t34 throws on main as well (ISSUES 0011); t56 too (ISSUES 0072: its stack was removed).
 
