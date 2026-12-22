@@ -54,7 +54,9 @@ November. In xRay hidden lines cost ~1-1.5 ms.
 - Older ones: t54 culling passes; pick_games / shape_games on DeadDays and MeadowMarsh: no failures. t55 culling demo
   passes (seen but not drawn 0). t34 throws on main as well (ISSUES 0011); t56 too (ISSUES 0072: its stack was removed).
 
-## Left for the owner (not built)
+## Owner's answer (21 Dec, evening): City Editor, VectorMap, Hunter and Canyon stay as they are. Merged and pushed.
+
+## Left as it is (not built)
 - **LIB_CITY / City Editor**: buildings are 8 edges with no footprint on purpose (speed: the cost follows points), all
   buildings of a height band in one mesh. Closed boxes would add the footprint lines and a big one-time table. Worth it?
 - **LIB_VectorMap**: made by Python (make_vectormap.py), not in the game folder; not looked at.
