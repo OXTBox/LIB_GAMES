@@ -1,0 +1,88 @@
+-- hl-01: uDead's walls are solid boxes while Hiding is on (the player's setting), the wire outline when off; they
+-- change during play. Run: python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_GAMES/tests/hiding/udead_solid_walls_headless.txt
+local tP, tS, tErr, tLine, tSolid, tWire, tBad, tN0, tN1, tBuf
+global gNoMouse, gSceneObjects, gMeshCache, gCullMode
+put true into gNoMouse
+put $HOME & "/projects/" into tP
+start using stack (tP & "xt3D_Raylib_Livecode_Bridge/testbench/vibe_engine_xt3d.livecodescript")
+create invisible stack "Play U"
+set the script of stack "Play U" to textDecode(url ("binfile:" & tP & "LIB_DEV/livecode/game_player.livecodescript"), "UTF-8")
+set the script of card 1 of stack "Play U" to textDecode(url ("binfile:" & tP & "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_uDead.livecodescript"), "UTF-8")
+put ck("uDead compiles", the result, empty) & return after tLog
+set the uScriptFile of stack "Play U" to tP & "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_uDead.livecodescript"
+set the uGame of stack "Play U" to "uDead"
+set the uLevels of stack "Play U" to 0
+set the rect of stack "Play U" to "0,0,900,600"
+put the long id of stack "Play U" into tS
+set the defaultStack to "Play U"
+start using stack (tP & "LIB_CONFIG/livecode/lib_config.livecodescript")
+if there is not a folder (tP & "LIB_GAMES/tests/hiding/_out") then create folder (tP & "LIB_GAMES/tests/hiding/_out")
+Config.UseFolder tP & "LIB_GAMES/tests/hiding/_out/uDead_walls"
+try
+   Cull.SetDefault 0
+   dispatch "Player.Start" to tS
+   dispatch "Player.StopTimer" to tS
+   try
+      Loading.Stop
+   end try
+   repeat 13 times
+      dispatch "Game.OnUpdate" to card 1 of stack "Play U"
+   end repeat
+   put U.Count() into tLine
+   put ck("Hiding off: wire walls only", (item 1 of tLine > 0) & "," & item 2 of tLine, "true,0") & return after tLog
+   Cull.SetMode 3
+   repeat 13 times
+      dispatch "Game.OnUpdate" to card 1 of stack "Play U"
+   end repeat
+   put U.Count() into tLine
+   put ck("Hiding 3 during play: solid walls only", item 1 of tLine & "," & (item 2 of tLine > 0), "0,true") & return after tLog
+   dispatch "Player.Draw" to tS
+   put ck("and it draws", the result, empty) & return after tLog
+   -- every solid chunk is a closed solid that can hide; those in sight draw fewer lines with back faces hidden
+   put empty into tBad
+   put 0 into tN0
+   put 0 into tN1
+   repeat for each line tLine in gSceneObjects
+      if not (word 1 of tLine begins with "uDead.S") then next repeat
+      get Mesh.Get(word 1 of tLine)
+      Mesh.CullBuild word 1 of tLine
+      if gMeshCache[word 1 of tLine]["closed"] is not true or gMeshCache[word 1 of tLine]["ofCount"] < 1 then put word 1 of tLine & " " after tBad
+      put empty into tBuf
+      put 0 into gCullMode
+      Render.BeginFrame
+      RenderMeshInto word 1 of tLine, word 2 of tLine, "g", tBuf, true
+      add the number of lines of tBuf["g"] to tN0
+      put empty into tBuf
+      put 1 into gCullMode
+      Render.BeginFrame
+      RenderMeshInto word 1 of tLine, word 2 of tLine, "g", tBuf, true
+      add the number of lines of tBuf["g"] to tN1
+   end repeat
+   put 3 into gCullMode
+   put ck("every solid chunk is closed and can hide", tBad, empty) & return after tLog
+   put "INFO solid chunks' points, mode 0 / 1: " & tN0 & " / " & tN1 & return after tLog
+   put ck("in sight, and fewer lines with back faces hidden", (tN0 > 0) & "," & (tN1 < tN0), "true,true") & return after tLog
+   Cull.SetMode 0
+   repeat 13 times
+      dispatch "Game.OnUpdate" to card 1 of stack "Play U"
+   end repeat
+   put U.Count() into tLine
+   put ck("off again: wire walls back", (item 1 of tLine > 0) & "," & item 2 of tLine, "true,0") & return after tLog
+   Cull.Reset
+catch tErr
+   put "FAIL threw" && line 1 to 4 of tErr after tLog
+end try
+return tLog
+--HANDLERS--
+-- "wire,solid": how many wall chunks of each kind are in the scene
+function U.Count
+   local tLine, tW, tS
+   global gSceneObjects
+   put 0 into tW
+   put 0 into tS
+   repeat for each line tLine in gSceneObjects
+      if word 1 of tLine begins with "uDead.W" then add 1 to tW
+      if word 1 of tLine begins with "uDead.S" then add 1 to tS
+   end repeat
+   return tW & "," & tS
+end U.Count

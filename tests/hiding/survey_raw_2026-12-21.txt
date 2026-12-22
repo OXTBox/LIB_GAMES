@@ -1,0 +1,804 @@
+#### BankShotBounce
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 15
+closed: BS.RailLongx2 BS.Feltx1 BS.RailShortx2 BS.Ballx4 BS.Pocketx6 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 1296 points, 5 ms
+mode 1: 824 points, 4 ms
+mode 2: 824 points, 5 ms
+mode 3: 680 points, 13 ms
+#### Antack
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 3
+closed: 
+open faces (closed faces/all): 
+lines only: Antack.Ring2x1 Antack.Antx1 Antack.Ringx1 
+hand edges: 
+mode 0: 392 points, 1 ms
+mode 1: 392 points, 2 ms
+mode 2: 392 points, 1 ms
+mode 3: 392 points, 1 ms
+#### AntackFresh
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 3
+closed: 
+open faces (closed faces/all): 
+lines only: Antack.Ring2x1 Antack.Antx1 Antack.Ringx1 
+hand edges: 
+mode 0: 392 points, 1 ms
+mode 1: 392 points, 2 ms
+mode 2: 392 points, 1 ms
+mode 3: 392 points, 1 ms
+#### BatDuel
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 5
+closed: Duel.Batx2 Duel.Ballx1 Duel.Edgex2 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 240 points, 1 ms
+mode 1: 128 points, 1 ms
+mode 2: 128 points, 2 ms
+mode 3: 128 points, 1 ms
+#### BigBallOfVectors
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 7
+closed: Ball.Polyx1 Ball.Agentx4 
+open faces (closed faces/all): Ball.Floorx1(0/144) 
+lines only: Ball.Markx1 
+hand edges: 
+mode 0: 1304 points, 4 ms
+mode 1: 1272 points, 4 ms
+mode 2: 1272 points, 4 ms
+mode 3: 1292 points, 7 ms
+#### BlockCityHustle
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 30
+closed: Hust.Edgex1 Hust.Pkgx1 
+open faces (closed faces/all): 
+lines only: Hust.Boltx1 Hust.Mex1 Hust.Ringx1 Hust.Boothx5 Hust.Blockx15 Hust.Shopx1 Hust.Carx4 
+hand edges: 
+mode 0: 3216 points, 11 ms
+mode 1: 3184 points, 10 ms
+mode 2: 3184 points, 11 ms
+mode 3: 2784 points, 18 ms
+#### BounceRally
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 22
+closed: 
+open faces (closed faces/all): 
+lines only: Rally.Flagx1 Rally.Waterx1 Rally.Carx1 Rally.Slicex19 
+hand edges: 
+mode 0: 628 points, 6 ms
+mode 1: 628 points, 5 ms
+mode 2: 628 points, 5 ms
+mode 3: 628 points, 5 ms
+#### Amazing_Couple
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 6
+closed: Couple.Ball.16x1 
+open faces (closed faces/all): 
+lines only: Couple.Floorx1 Couple.Animazoo_talking_gesturing.31x1 Couple.Animazoo_hands_on_hips.152x1 Couple.Wallsx1 Couple.Beaconx1 
+hand edges: 
+mode 0: 2616 points, 9 ms
+mode 1: 2176 points, 9 ms
+mode 2: 2176 points, 9 ms
+mode 3: 2180 points, 14 ms
+#### Canyon
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 12
+closed: Enemy15x1 Shipx1 
+open faces (closed faces/all): CanyonSeg5x1(0/6) CanyonSeg9x1(0/6) CanyonSeg4x1(0/6) CanyonSeg7x1(0/6) CanyonSeg3x1(0/6) CanyonSeg6x1(0/6) CanyonSeg10x1(0/6) CanyonSeg2x1(0/6) CanyonSeg1x1(0/6) CanyonSeg8x1(0/6) 
+lines only: 
+hand edges: 
+mode 0: 552 points, 3 ms
+mode 1: 528 points, 3 ms
+mode 2: 528 points, 3 ms
+mode 3: 532 points, 4 ms
+#### CityShield
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 8
+closed: City.Crossx1 City.Streakx1 City.Blockx6 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 384 points, 2 ms
+mode 1: 280 points, 2 ms
+mode 2: 280 points, 2 ms
+mode 3: 280 points, 2 ms
+#### ComfyPong1
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 6
+closed: Cpong.Pad2x1 Cpong.Pad1x1 
+open faces (closed faces/all): 
+lines only: Cpong.Courtx1 Cpong.Goalsx1 Cpong.Decorx1 Cpong.Ballx1 
+hand edges: 
+mode 0: 360 points, 2 ms
+mode 1: 328 points, 2 ms
+mode 2: 328 points, 2 ms
+mode 3: 328 points, 2 ms
+#### CoastRoad
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 20
+closed: Coast.Bonusx1 
+open faces (closed faces/all): Coast.Horizonx1(0/6) 
+lines only: Coast.Carx1 Coast.Sunx1 Coast.Slicex16 
+hand edges: 
+mode 0: 908 points, 5 ms
+mode 1: 896 points, 5 ms
+mode 2: 896 points, 5 ms
+mode 3: 856 points, 6 ms
+#### CorridorLab
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 0
+closed: 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 0 points, 0 ms
+mode 1: 0 points, 0 ms
+mode 2: 0 points, 0 ms
+mode 3: 0 points, 0 ms
+#### ConeProbe3D
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 9
+closed: CP3.Tetrax1 CP3.Conex1 CP3.Octax1 
+open faces (closed faces/all): 
+lines only: CP3.Man01x1 CP3.Arenax1 CP3.Ring1x1 CP3.Rayx1 CP3.Pulsex1 CP3.Bumpersx1 
+hand edges: 
+mode 0: 1104 points, 5 ms
+mode 1: 1032 points, 4 ms
+mode 2: 1000 points, 5 ms
+mode 3: 956 points, 8 ms
+#### CrossTraffic
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 11
+closed: Cross.Carx8 Cross.Walkerx1 Cross.Stripx2 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 528 points, 3 ms
+mode 1: 372 points, 2 ms
+mode 2: 372 points, 3 ms
+mode 3: 372 points, 4 ms
+#### CraterCrawler
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 30
+closed: Crater.Rockx2 
+open faces (closed faces/all): 
+lines only: Crater.Wheelx6 Crater.Mountx3 Crater.Flatx17 Crater.Holex1 Crater.Roverx1 
+hand edges: 
+mode 0: 556 points, 5 ms
+mode 1: 544 points, 5 ms
+mode 2: 544 points, 6 ms
+mode 3: 548 points, 6 ms
+#### DeepDive
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 10
+closed: Dive.Fishx3 Dive.Pearlx4 Dive.Linex2 Dive.Diverx1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 888 points, 3 ms
+mode 1: 568 points, 3 ms
+mode 2: 568 points, 3 ms
+mode 3: 580 points, 5 ms
+#### DodgeTunnel
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 15
+closed: Dodge.Shipx1 Dodge.Cubex1 
+open faces (closed faces/all): 
+lines only: Dodge.Ringx13 
+hand edges: 
+mode 0: 272 points, 2 ms
+mode 1: 240 points, 3 ms
+mode 2: 240 points, 3 ms
+mode 3: 236 points, 3 ms
+#### DotMazeLean
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 5
+closed: Maze.Chaserx2 Maze.Youx1 
+open faces (closed faces/all): 
+lines only: Maze.Dotsx1 Maze.Wallsx1 
+hand edges: 
+mode 0: 2912 points, 8 ms
+mode 1: 2860 points, 7 ms
+mode 2: 2860 points, 8 ms
+mode 3: 2844 points, 11 ms
+#### DeadDays
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 155
+closed: DD.Boltx1 
+open faces (closed faces/all): 
+lines only: DD.P.barrelx1 Bld.Pwindow24x19xx16 Bld.Pwindow24x19zx12 DD.G.shotgunx1 DD.B.police_stationx1 DD.B.home_6x1 DD.P.cratex1 DD.P.carx2 DD.B.home_10x1 DD.B.home_12x1 DD.Groundx1 DD.Youx1 Bld.Pwindow30x18xx10 Bld.Pwindow30x18zx12 DD.B.warehouse_3x1 DD.P.sign_boardx1 DD.P.lamp_postx9 DD.Robotx1 DD.B.warehouse_7x1 DD.B.shop_9x1 Bld.Pheavydoor13x23xx1 Bld.Pdoor14x23xx3 Bld.Pwindow12x12zx16 DD.P.road_blockx1 Bld.Pdoor10x21xx8 DD.P.treex1 Bld.Pwindow14x5zx4 Bld.Pwindow14x5xx5 DD.B.shop_1x1 DD.B.shop_5x1 Bld.Pwindow12x12xx18 DD.B.home_8x1 Bld.Proller40x40xx2 Bld.Pwindow6x6xx2 Bld.Pwindow6x6zx4 DD.Deadx8 DD.G.riflex1 DD.B.home_2x1 DD.B.home_4x1 
+hand edges: 
+mode 0: 8240 points, 42 ms
+mode 1: 8228 points, 42 ms
+mode 2: 8228 points, 42 ms
+mode 3: 8228 points, 46 ms
+#### DotMaze
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 128
+closed: Maze.Chaserx2 Maze.Youx1 Maze.Wallx124 
+open faces (closed faces/all): 
+lines only: Maze.Dotsx1 
+hand edges: 
+mode 0: 6592 points, 28 ms
+mode 1: 4860 points, 28 ms
+mode 2: 4860 points, 29 ms
+mode 3: 4856 points, 40 ms
+#### EagleDive
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 33
+closed: 
+open faces (closed faces/all): 
+lines only: ED.Land.0.3x1 ED.Land.0.2x1 ED.Land.0.1x1 ED.Land.1.4x1 ED.Land.4.1x1 ED.Land.4.0x1 ED.Land.1.0x1 ED.Land.1.1x1 ED.Land.1.2x1 ED.Land.1.3x1 ED.Land.4.3x1 ED.Land.4.2x1 ED.Waterx1 ED.Land.4.4x1 ED.Shorex1 ED.Fishx6 ED.Land.3.4x1 ED.Land.3.2x1 ED.Land.3.3x1 ED.Land.3.0x1 ED.Land.3.1x1 ED.Land.0.4x1 ED.Eaglex1 ED.Land.2.4x1 ED.Land.2.3x1 ED.Land.2.1x1 ED.Land.2.0x1 ED.Land.0.0x1 
+hand edges: 
+mode 0: 3164 points, 14 ms
+mode 1: 3164 points, 15 ms
+mode 2: 3164 points, 15 ms
+mode 3: 3164 points, 15 ms
+#### Face
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 2
+closed: 
+open faces (closed faces/all): 
+lines only: Face.Panelx1 Face.Bitsx1 
+hand edges: 
+mode 0: 2492 points, 6 ms
+mode 1: 2492 points, 6 ms
+mode 2: 2492 points, 5 ms
+mode 3: 2492 points, 6 ms
+#### FareDash
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 22
+closed: Fare.Farex1 Fare.Edgex1 
+open faces (closed faces/all): 
+lines only: Fare.Carx3 Fare.Blockx15 Fare.Taxix1 Fare.Destx1 
+hand edges: 
+mode 0: 3408 points, 10 ms
+mode 1: 3356 points, 10 ms
+mode 2: 3356 points, 10 ms
+mode 3: 3008 points, 17 ms
+#### FloppyFlynn
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 35
+closed: Flop.Part4x1 Flop.Part1x1 Flop.Part5x1 Flop.Part3x1 Flop.Part2x1 Flop.Rockx28 Flop.Part6x1 Flop.Part7x1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 592 points, 8 ms
+mode 1: 452 points, 8 ms
+mode 2: 452 points, 9 ms
+mode 3: 452 points, 13 ms
+#### FuelLine
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 19
+closed: Fuel.Canx1 
+open faces (closed faces/all): Fuel.Horizonx1(0/6) 
+lines only: Fuel.Carx1 Fuel.Slicex16 
+hand edges: 
+mode 0: 704 points, 4 ms
+mode 1: 684 points, 5 ms
+mode 2: 684 points, 4 ms
+mode 3: 672 points, 4 ms
+#### GridSprint
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 37
+closed: Grid.Mountx5 Grid.Rivalx3 Grid.Signx8 
+open faces (closed faces/all): 
+lines only: Grid.Gatex1 Grid.Railx19 Grid.Carx1 
+hand edges: 
+mode 0: 608 points, 6 ms
+mode 1: 540 points, 6 ms
+mode 2: 540 points, 7 ms
+mode 3: 540 points, 8 ms
+#### Hunter
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 16
+closed: Rock4x5 HEnemy5x1 Rockx9 
+open faces (closed faces/all): Terrainx1(0/64) 
+lines only: 
+hand edges: 
+mode 0: 680 points, 5 ms
+mode 1: 576 points, 5 ms
+mode 2: 576 points, 5 ms
+mode 3: 656 points, 10 ms
+#### JaiAlaiBlock
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 23
+closed: Jai.Blockx20 Jai.Scoopx1 Jai.Ballx1 Jai.Manx1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 1092 points, 5 ms
+mode 1: 800 points, 5 ms
+mode 2: 800 points, 5 ms
+mode 3: 804 points, 9 ms
+#### InterceptorRun
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 33
+closed: 
+open faces (closed faces/all): 
+lines only: Int.Slicex14 Int.Helix1 Int.Carx1 Int.Wavex14 Int.Rotorx1 Int.Boatx1 Int.Turretx1 
+hand edges: 
+mode 0: 488 points, 7 ms
+mode 1: 488 points, 7 ms
+mode 2: 488 points, 8 ms
+mode 3: 488 points, 8 ms
+#### LanternLadders
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 27
+closed: LL.P2_1x1 LL.P5_2x1 LL.P6_1x1 LL.Flaskx3 LL.P2_2x1 LL.P4_2x1 LL.P5_1x1 LL.P0_1x1 LL.P4_1x1 LL.Rockx1 LL.P1_1x1 LL.P1_2x1 LL.P3_1x1 LL.P3_2x1 LL.Wallx2 
+open faces (closed faces/all): 
+lines only: LL.Doorx1 LL.Ladderx6 LL.Batx1 LL.Climberx1 
+hand edges: 
+mode 0: 928 points, 6 ms
+mode 1: 696 points, 7 ms
+mode 2: 696 points, 7 ms
+mode 3: 668 points, 14 ms
+#### LongWorm
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 5
+closed: Worm.Segx3 Worm.Foodx1 Worm.Rimx1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 240 points, 2 ms
+mode 1: 160 points, 1 ms
+mode 2: 160 points, 1 ms
+mode 3: 128 points, 2 ms
+#### MatrixLock
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 2
+closed: 
+open faces (closed faces/all): Lock.Floorx1(0/64) 
+lines only: Lock.Manx1 
+hand edges: 
+mode 0: 600 points, 2 ms
+mode 1: 600 points, 1 ms
+mode 2: 600 points, 2 ms
+mode 3: 600 points, 1 ms
+#### LightTrailArena
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 10
+closed: Light.Boostx2 
+open faces (closed faces/all): 
+lines only: Light.Arena1x1 Light.Ring11x2 Light.Bikex2 Light.Floor1x1 Light.Len12x2 
+hand edges: 
+mode 0: 296 points, 2 ms
+mode 1: 272 points, 2 ms
+mode 2: 272 points, 2 ms
+mode 3: 276 points, 3 ms
+#### NineBall
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 23
+closed: NB.Feltx1 NB.RailLongx2 NB.Ballx10 NB.Pocketx6 NB.Spotx2 NB.RailShortx2 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 2160 points, 7 ms
+mode 1: 1388 points, 7 ms
+mode 2: 1388 points, 9 ms
+mode 3: 1036 points, 62 ms
+#### NeonDriftWastes
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 32
+closed: Neon.Railx17 Neon.Sun5x1 Neon.Edgex4 Neon.Sun6x1 Neon.Sun2x1 Neon.Chillx2 Neon.Sun7x1 Neon.Sun3x1 Neon.Sun4x1 Neon.Carx1 Neon.Sun1x1 
+open faces (closed faces/all): Neon.Horizonx1(0/6) 
+lines only: 
+hand edges: 
+mode 0: 1448 points, 7 ms
+mode 1: 892 points, 6 ms
+mode 2: 892 points, 11 ms
+mode 3: 1620 points, 80 ms
+#### ProbeVsCone
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 21
+closed: Probe.Cubex10 Probe.Tetrax1 Probe.Octax1 Probe.Conex1 
+open faces (closed faces/all): 
+lines only: Probe.Armx1 Probe.Manx1 Probe.Pulsex1 Probe.Heldx1 Probe.Bumpersx1 Probe.Arenax1 Probe.Rayx1 Probe.Aimx1 
+hand edges: 
+mode 0: 1072 points, 5 ms
+mode 1: 848 points, 5 ms
+mode 2: 848 points, 5 ms
+mode 3: 828 points, 10 ms
+#### PromptAndGlazeMaze
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 7
+closed: Maze.Agentx2 Maze.Foex3 
+open faces (closed faces/all): 
+lines only: Maze.Dotsx1 Maze.Wallsx1 
+hand edges: 
+mode 0: 2948 points, 9 ms
+mode 1: 2864 points, 8 ms
+mode 2: 2864 points, 9 ms
+mode 3: 2864 points, 12 ms
+#### MeadowMarsh
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 145
+closed: 
+open faces (closed faces/all): 
+lines only: MM.Ground.3.2x1 MM.Ground.2.3x1 MM.FxG2x1 MM.FxG9x1 MM.FxC12x1 MM.FxC9x1 MM.Bar.10x23 MM.Ground.1.0x1 MM.FxG4x1 MM.B.hovelx1 MM.FxC3x1 MM.P.cratex1 MM.P.brazierx4 MM.Ground.4.1x1 MM.F.goblin_bow.1x4 MM.FxG12x1 MM.FxG3x1 MM.FxC6x1 MM.FxC11x1 MM.Ground.0.2x1 MM.Jewelx3 MM.Ground.1.4x1 MM.B.potionshopx1 MM.FxG5x1 MM.F.goblin_staff.1x3 MM.Foodx3 MM.Ground.3.1x1 MM.Bannerx1 MM.Ground.2.0x1 MM.FxG11x1 MM.FxC7x1 MM.FxC10x1 MM.Ground.0.3x1 MM.F.captive.0x2 MM.F.knight.0x2 MM.Ground.1.3x1 MM.FxG10x1 MM.P.treex16 MM.F.goblin.1x8 MM.FxC1x1 MM.Ground.4.2x1 MM.Ground.3.0x1 MM.Ground.2.1x1 MM.FxG1x1 MM.FxC4x1 MM.Ground.0.0x1 MM.Ground.4.4x1 MM.Ground.2.4x1 MM.Ground.1.2x1 MM.FxG6x1 MM.FxC5x1 MM.Ground.3.4x1 MM.Ground.3.3x1 MM.P.pinex9 MM.F.caster.1x1 MM.Ground.2.2x1 MM.Ground.4.3x1 MM.P.bushx9 MM.FxC8x1 MM.F.bowman.0x1 MM.B.weaponshopx1 MM.Ground.0.1x1 MM.Ground.1.1x1 MM.P.barrelx1 MM.FxG7x1 MM.Fence4x1 MM.FxC2x1 MM.FxG8x1 MM.B.m12shackx1 MM.Ground.0.4x1 MM.Ground.4.0x1 
+hand edges: 
+mode 0: 8644 points, 47 ms
+mode 1: 8644 points, 45 ms
+mode 2: 8644 points, 47 ms
+mode 3: 8644 points, 45 ms
+#### PhotonBall
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 16
+closed: PB.Ballx2 
+open faces (closed faces/all): 
+lines only: PB.Floor-1x1 PB.Emblem.3x1 PB.Floor1x1 PB.Ledgesx1 PB.Boundsx1 PB.Markx1 PB.Centrex1 PB.Rampsx1 PB.Emblem.1x1 PB.Emblem.2x1 PB.idleP.131x1 PB.idleG.118x1 PB.Pillarsx1 PB.Shadowx1 
+hand edges: 
+mode 0: 1536 points, 6 ms
+mode 1: 1384 points, 6 ms
+mode 2: 1384 points, 6 ms
+mode 3: 1388 points, 14 ms
+#### RockField
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 4
+closed: Rock.Shipx1 Rock.Bigx3 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 276 points, 1 ms
+mode 1: 196 points, 1 ms
+mode 2: 196 points, 1 ms
+mode 3: 196 points, 2 ms
+#### RampRider
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 34
+closed: 
+open faces (closed faces/all): 
+lines only: Ramp.G-18x5 Ramp.Bikex4 Ramp.G0x16 Ramp.Mudx5 Ramp.Flagx1 Ramp.G30x3 
+hand edges: 
+mode 0: 604 points, 5 ms
+mode 1: 604 points, 6 ms
+mode 2: 604 points, 6 ms
+mode 3: 604 points, 6 ms
+#### Simple_Test1
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 2
+closed: Cube.Boxx1 
+open faces (closed faces/all): Cube.Floorx1(0/100) 
+lines only: 
+hand edges: 
+mode 0: 928 points, 2 ms
+mode 1: 896 points, 2 ms
+mode 2: 896 points, 3 ms
+mode 3: 896 points, 3 ms
+#### Simple_Test2
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 15
+closed: Buoyx1 Rockx8 
+open faces (closed faces/all): Seax1(0/36) Boatx1(13/14) 
+lines only: Importedx1 Cylinderx1 Conex1 
+hand edges: Cubex1 
+mode 0: 948 points, 4 ms
+mode 1: 688 points, 3 ms
+mode 2: 688 points, 3 ms
+mode 3: 732 points, 8 ms
+#### ShaftDescent
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 29
+closed: Shaft.P7_2x1 Shaft.P7_1x1 Shaft.P6_2x1 Shaft.P8_1x1 Shaft.P6_3x1 Shaft.P8_2x1 Shaft.P4_2x1 Shaft.P1_1x1 Shaft.P2_1x1 Shaft.P6_1x1 Shaft.P4_1x1 Shaft.P1_2x1 Shaft.P2_2x1 Shaft.Wallx2 Shaft.P10_1x1 Shaft.P9_1x1 Shaft.P10_2x1 Shaft.Dronex2 Shaft.P3_3x1 Shaft.P3_2x1 Shaft.P3_1x1 Shaft.P9_2x1 Shaft.P11_1x1 Shaft.P5_1x1 Shaft.P5_2x1 Shaft.Exitx1 
+open faces (closed faces/all): 
+lines only: Shaft.Runnerx1 
+hand edges: 
+mode 0: 676 points, 7 ms
+mode 1: 464 points, 7 ms
+mode 2: 464 points, 8 ms
+mode 3: 504 points, 15 ms
+#### SkyRaiders
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 29
+closed: Raid.Raiderx24 Raid.Cannonx1 Raid.Shieldx4 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 1376 points, 6 ms
+mode 1: 1028 points, 6 ms
+mode 2: 1028 points, 6 ms
+mode 3: 1028 points, 10 ms
+#### SoftLanding
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 19
+closed: Land.Rock9x1 Land.Rock5x1 Land.Rock1x1 Land.Rock2x1 Land.Rock18x1 Land.Rock14x1 Land.Rock3x1 Land.Rock17x1 Land.Rock13x1 Land.Rock16x1 Land.Rock12x1 Land.Landerx1 Land.Rock15x1 Land.Rock11x1 Land.Rock6x1 Land.Rock10x1 Land.Rock7x1 Land.Rock8x1 Land.Rock4x1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 896 points, 4 ms
+mode 1: 660 points, 4 ms
+mode 2: 660 points, 5 ms
+mode 3: 544 points, 10 ms
+#### SonnetGlaze
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 1
+closed: Glz.Glazex1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 72 points, 1 ms
+mode 1: 52 points, 0 ms
+mode 2: 52 points, 0 ms
+mode 3: 52 points, 1 ms
+#### SonnetArcade
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 5
+closed: Arc.Conex1 Arc.Probex1 Arc.Glazex1 Arc.Promptx1 Arc.Sonnetx1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 432 points, 1 ms
+mode 1: 300 points, 2 ms
+mode 2: 300 points, 2 ms
+mode 3: 300 points, 2 ms
+#### SonnetPassword
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 10
+closed: Pw.Cursorx1 Pw.Hidx4 Pw.Conex1 Pw.S1x4 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 528 points, 2 ms
+mode 1: 400 points, 2 ms
+mode 2: 400 points, 3 ms
+mode 3: 400 points, 4 ms
+#### SonnetRain
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 1
+closed: Rain.Probex1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 48 points, 0 ms
+mode 1: 28 points, 1 ms
+mode 2: 28 points, 0 ms
+mode 3: 28 points, 0 ms
+#### SonnetSquad
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 4
+closed: Sq.Bx1 Sq.Linex1 Sq.Ax1 Sq.Cx1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 200 points, 2 ms
+mode 1: 136 points, 1 ms
+mode 2: 136 points, 1 ms
+mode 3: 136 points, 1 ms
+#### SonnetRuntime
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 5
+closed: Run.Wallsx1 Run.Floorx1 Run.Flatx2 Run.Copyx1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 1440 points, 4 ms
+mode 1: 980 points, 4 ms
+mode 2: 980 points, 4 ms
+mode 3: 948 points, 12 ms
+#### StackDown
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 5
+closed: Stack.Wellx1 Stack.Blockx4 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 240 points, 1 ms
+mode 1: 144 points, 1 ms
+mode 2: 144 points, 2 ms
+mode 3: 120 points, 2 ms
+#### SquadBuggy
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 88
+closed: 
+open faces (closed faces/all): 
+lines only: Squad.G-5x3 Squad.Wheelx2 Squad.G-1x7 Squad.G-2x6 Squad.G-3x8 Squad.G2x10 Squad.G1x8 Squad.G5x8 Squad.Reticlex1 Squad.Buggyx1 Squad.Flagx1 Squad.G4x8 Squad.G3x5 Squad.G7x3 Squad.Gunnerx1 Squad.G6x4 Squad.Sitx3 Squad.G-4x4 Squad.G0x5 
+hand edges: 
+mode 0: 800 points, 13 ms
+mode 1: 800 points, 12 ms
+mode 2: 800 points, 13 ms
+mode 3: 800 points, 13 ms
+#### Thrmnlra
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 0
+closed: 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 0 points, 0 ms
+mode 1: 0 points, 0 ms
+mode 2: 0 points, 0 ms
+mode 3: 0 points, 1 ms
+#### TrenchRun
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 16
+closed: Trench.Boxx14 Trench.FoeShotx1 
+open faces (closed faces/all): 
+lines only: Trench.Ringx1 
+hand edges: 
+mode 0: 632 points, 6 ms
+mode 1: 544 points, 6 ms
+mode 2: 544 points, 5 ms
+mode 3: 548 points, 9 ms
+#### VectorPong3D
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 4
+closed: Pong.Batx2 Pong.Ballx1 
+open faces (closed faces/all): 
+lines only: Pong.Courtx1 
+hand edges: 
+mode 0: 240 points, 1 ms
+mode 1: 144 points, 1 ms
+mode 2: 112 points, 1 ms
+mode 3: 80 points, 1 ms
+#### VectorBlobApocalypse
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 7
+closed: Blob.Gunx1 Blob.Bigx5 
+open faces (closed faces/all): Blob.Floorx1(0/144) 
+lines only: 
+hand edges: 
+mode 0: 1644 points, 5 ms
+mode 1: 1452 points, 5 ms
+mode 2: 1452 points, 5 ms
+mode 3: 1452 points, 9 ms
+#### TabletopRacers
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 36
+closed: Table.Crumbx10 
+open faces (closed faces/all): 
+lines only: Table.Spillx3 Table.Slicex12 Table.Carx2 Table.Platex1 Table.Edgex2 Table.Pencilx6 
+hand edges: 
+mode 0: 932 points, 10 ms
+mode 1: 932 points, 9 ms
+mode 2: 932 points, 10 ms
+mode 3: 932 points, 120 ms
+#### VineRun
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 8
+closed: Vine.Floor1x1 Vine.Logx1 Vine.Pit1x1 Vine.FloorEndx1 Vine.Gemx3 Vine.Runnerx1 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 384 points, 2 ms
+mode 1: 264 points, 2 ms
+mode 2: 264 points, 2 ms
+mode 3: 260 points, 4 ms
+#### WallBreaker
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 32
+closed: Wall.Batx1 Wall.Ballx1 Wall.Brickx30 
+open faces (closed faces/all): 
+lines only: 
+hand edges: 
+mode 0: 1536 points, 7 ms
+mode 1: 1136 points, 8 ms
+mode 2: 1136 points, 7 ms
+mode 3: 1136 points, 13 ms
+#### WreckRing
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 9
+closed: 
+open faces (closed faces/all): 
+lines only: Wreck.Lavax1 Wreck.Rampx4 Wreck.Wallx1 Wreck.Carx3 
+hand edges: 
+mode 0: 824 points, 4 ms
+mode 1: 824 points, 3 ms
+mode 2: 824 points, 4 ms
+mode 3: 824 points, 4 ms
+#### demo
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 15
+closed: Buoyx1 Rockx8 
+open faces (closed faces/all): Seax1(0/36) Boatx1(13/14) 
+lines only: Importedx1 Cylinderx1 Conex1 
+hand edges: Cubex1 
+mode 0: 948 points, 4 ms
+mode 1: 720 points, 3 ms
+mode 2: 720 points, 4 ms
+mode 3: 744 points, 9 ms
+#### VectorToss
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 12
+closed: VT.Ballx4 
+open faces (closed faces/all): 
+lines only: VT.Boundsx1 VT.Floor-1x1 VT.Centrex1 VT.idleG.185x1 VT.Floor1x1 VT.Shadowx1 VT.idleP.116x1 VT.Markx1 
+hand edges: 
+mode 0: 888 points, 4 ms
+mode 1: 736 points, 4 ms
+mode 2: 736 points, 4 ms
+mode 3: 740 points, 12 ms
+#### uDead
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 45
+closed: uDead.Cratex3 
+open faces (closed faces/all): 
+lines only: uDead.W2x2x1 uDead.D14x1 uDead.D16x1 uDead.D12x1 uDead.D1x1 uDead.D3x1 uDead.W0x3x1 uDead.D18x1 uDead.D5x1 uDead.W0x5x1 uDead.D7x1 uDead.G1x2 uDead.D8x1 uDead.W1x3x1 uDead.D11x1 uDead.W2x3x1 uDead.W2x5x1 uDead.D17x1 uDead.W0x2x1 uDead.D15x1 uDead.D13x1 uDead.D2x1 uDead.W1x5x1 uDead.D4x1 uDead.D6x1 uDead.W0x4x1 uDead.D10x1 uDead.D9x1 uDead.W3x5x1 uDead.Z1x3 uDead.H1x8 uDead.W1x2x1 
+hand edges: 
+mode 0: 24 points, 6 ms
+mode 1: 24 points, 6 ms
+mode 2: 24 points, 6 ms
+mode 3: 24 points, 7 ms
+#### uDead_CullTest
+== hiding_survey_headless.txt [beyond]
+compile: 
+objects: 45
+closed: uDead.Cratex3 
+open faces (closed faces/all): 
+lines only: uDead.W2x2x1 uDead.D14x1 uDead.D16x1 uDead.D12x1 uDead.D1x1 uDead.D3x1 uDead.W0x3x1 uDead.D18x1 uDead.D5x1 uDead.W0x5x1 uDead.D7x1 uDead.G1x2 uDead.D8x1 uDead.W1x3x1 uDead.D11x1 uDead.W2x3x1 uDead.W2x5x1 uDead.D17x1 uDead.W0x2x1 uDead.D15x1 uDead.D13x1 uDead.D2x1 uDead.W1x5x1 uDead.D4x1 uDead.D6x1 uDead.W0x4x1 uDead.D10x1 uDead.D9x1 uDead.W3x5x1 uDead.Z1x3 uDead.H1x8 uDead.W1x2x1 
+hand edges: 
+mode 0: 24 points, 6 ms
+mode 1: 24 points, 6 ms
+mode 2: 24 points, 6 ms
+mode 3: 24 points, 6 ms
