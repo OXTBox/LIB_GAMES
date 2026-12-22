@@ -1,16 +1,19 @@
 -- hl-01 survey: one game ($HIDE_GAME), no window, started and stepped; then what Hiding does to it:
 -- its meshes (closed / open faces / lines only) and the line points drawn with gCullMode 0, 1, 2, 3.
--- Read-only: nothing is changed. Run by hiding_survey.sh.
-local tP, tS, tErr, tLine, tGeo, tM, tKinds, tUse, tClosed, tOpen, tWire, tHand, tMode, tPts, tMs, tObj
+-- Read-only: nothing is changed. Run by hiding_survey.sh. $HIDE_SCRIPT: another script file for the game (the old one,
+-- to compare "picture0", the fingerprint of what is drawn with Hiding off; the random seed is fixed).
+local tFile, tP, tS, tErr, tLine, tGeo, tM, tKinds, tUse, tClosed, tOpen, tWire, tHand, tMode, tPts, tMs, tObj
 global gNoMouse, gSceneObjects, gMeshCache, gCullMode
 put true into gNoMouse
 put $HOME & "/projects/" into tP
 start using stack (tP & "xt3D_Raylib_Livecode_Bridge/testbench/vibe_engine_xt3d.livecodescript")
 create invisible stack "Play G"
 set the script of stack "Play G" to textDecode(url ("binfile:" & tP & "LIB_DEV/livecode/game_player.livecodescript"), "UTF-8")
-set the script of card 1 of stack "Play G" to textDecode(url ("binfile:" & tP & "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_" & $HIDE_GAME & ".livecodescript"), "UTF-8")
+put tP & "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_" & $HIDE_GAME & ".livecodescript" into tFile
+set the script of card 1 of stack "Play G" to textDecode(url ("binfile:" & tFile), "UTF-8")
+if $HIDE_SCRIPT is not empty then set the script of card 1 of stack "Play G" to textDecode(url ("binfile:" & $HIDE_SCRIPT), "UTF-8")
 put "compile:" && the result & return into tLog
-set the uScriptFile of stack "Play G" to tP & "LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_" & $HIDE_GAME & ".livecodescript"
+set the uScriptFile of stack "Play G" to tFile
 set the uGame of stack "Play G" to $HIDE_GAME
 set the uLevels of stack "Play G" to 0
 set the rect of stack "Play G" to "0,0,900,600"
@@ -20,6 +23,7 @@ start using stack (tP & "LIB_CONFIG/livecode/lib_config.livecodescript")
 if there is not a folder (tP & "LIB_GAMES/tests/hiding/_out") then create folder (tP & "LIB_GAMES/tests/hiding/_out")
 Config.UseFolder tP & "LIB_GAMES/tests/hiding/_out/" & $HIDE_GAME
 try
+   set the randomSeed to 4242
    dispatch "Player.Start" to tS
    dispatch "Player.StopTimer" to tS
    try
@@ -53,6 +57,8 @@ try
    put "open faces (closed faces/all):" && tOpen & return after tLog
    put "lines only:" && tWire & return after tLog
    put "hand edges:" && tHand & return after tLog
+   put 0 into gCullMode
+   put "picture0:" && base64Encode(md5Digest(H.Picture())) & return after tLog
    repeat for each item tMode in "0,1,2,3"
       put tMode into gCullMode
       put the milliseconds into tMs
@@ -78,3 +84,19 @@ function H.Points
    end repeat
    return tN
 end H.Points
+-- every point drawn, each once, sorted: the same lines give the same text whatever their order
+function H.Picture
+   local tLine, tBuf, tAll, tK
+   global gSceneObjects
+   Render.BeginFrame
+   repeat for each line tLine in gSceneObjects
+      RenderMeshInto word 1 of tLine, word 2 of tLine, "g", tBuf, true
+   end repeat
+   repeat for each key tK in tBuf
+      put tBuf[tK] & cr after tAll
+   end repeat
+   split tAll by cr as set
+   put the keys of tAll into tAll
+   sort lines of tAll
+   return tAll
+end H.Picture

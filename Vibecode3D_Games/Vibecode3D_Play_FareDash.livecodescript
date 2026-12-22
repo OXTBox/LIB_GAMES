@@ -219,6 +219,10 @@ on Fare.AddBox @pM, pX, pY, pZ, pW, pH, pD
    repeat for each item i in "1 2,3 4,5 6,7 8,1 3,2 4,5 7,6 8,1 5,2 6,3 7,4 8"
       Mesh.AddLine pM, tB + word 1 of i, tB + word 2 of i
    end repeat
+   -- its six sides too (hl-01, 21 Dec): the same twelve lines, now a closed solid that Hiding can hide behind
+   repeat for each item i in "1 2 4 3,5 6 8 7,1 2 6 5,3 4 8 7,1 3 7 5,2 4 8 6"
+      Mesh.AddFace pM, (tB + word 1 of i) && (tB + word 2 of i) && (tB + word 3 of i) && (tB + word 4 of i)
+   end repeat
 end Fare.AddBox
 
 -- a random kerb spot on some street, far enough from pAwayX,pAwayY

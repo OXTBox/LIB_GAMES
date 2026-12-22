@@ -39,6 +39,7 @@ constant kWallH = 2.0          -- wall height, metres
 constant kEye = 1.15           -- camera height, metres
 constant kChunk = 16           -- cells a wall chunk (8 m)
 constant kSeeChunks = 26       -- metres: wall chunks further than this are not drawn
+constant kSolidChunk = 8       -- cells a solid wall chunk (4 m), while Hiding is on (hl-01, from uDead_CullTest)
 constant kPlayerSpeed = 4.2    -- metres a second
 constant kMouseSens = 0.0035
 constant kTurn = 0.055         -- radians a step with the arrow keys
@@ -75,6 +76,7 @@ local sData, sLevelNames, sLevel = 1, sName, sNext, sHard, sWinText, sLoseText, 
 local sGenWalls, sGenBars, sGenCast, sGenArms, sGenDoor, sGenUsed, sGenReach, sGenStart, sGenRooms
 local sCols, sRows, sPass, sDoorAt, sDoor, sDoorCount
 local sChunkList, sChunkAt, sChunkKey
+local sSolidList, sSolidAt, sSolidBoxes, sWallsSolid     -- the walls as closed boxes, shown while Hiding is on (hl-01)
 local sE, sIds, sNextId, sZ, sH             -- everyone; ids of the walking dead and the living
 local sPX, sPZ, sMouseReady, sTestKeys, sKeyWas, sLookHeld
 local sState, sNow, sSpeed, sMode, sHideHUD, sHelp, sTip, sTipAt
@@ -249,6 +251,7 @@ on uDead.StartLevel pIndex
       uDead.Generate pIndex
    end if
    uDead.BuildWalls sGenWalls
+   uDead.BuildSolids
    uDead.BuildBarriers sGenBars
    uDead.BuildCast sGenCast, sGenArms
    uDead.PlaceCrates
@@ -823,15 +826,126 @@ on uDead.BuildWalls pWalls
    end repeat
 end uDead.BuildWalls
 
--- show the wall chunks near you, drop the far ones
+-- the walls again as closed boxes, for the engine's hiding (gCullMode 1 2 3): only a shape
+-- with faces can hide its own far side or what stands behind it. Only the wall cells next to
+-- floor are used (nobody sees the others). Boxes never cross a solid chunk (4 m), and each
+-- chunk is one mesh of several boxes.
+on uDead.BuildSolids
+   local tR, tC, tShell, tDR, tDC, tN, tCX, tCZ, tR0, tR1, tC0, tC1, tA, tRun, tOpen, tNew, tRects, tK, tName
+   local tMesh, tOX, tOZ, tRect, tX0, tX1, tZ0, tZ1, tTop, tV
+   put empty into sSolidList
+   put empty into sSolidAt
+   put 0 into sSolidBoxes
+   repeat with tR = 0 to sRows - 1
+      repeat with tC = 0 to sCols - 1
+         if sPass[tR * sCols + tC] is true then next repeat
+         repeat for each item tDR in "-1,0,1"
+            if tR + tDR < 0 or tR + tDR >= sRows then next repeat
+            repeat for each item tDC in "-1,0,1"
+               if tC + tDC < 0 or tC + tDC >= sCols then next repeat
+               if sPass[(tR + tDR) * sCols + tC + tDC] is true then put true into tShell[tR * sCols + tC]
+            end repeat
+         end repeat
+      end repeat
+   end repeat
+   put -kWallH * kM into tTop
+   repeat with tCZ = 0 to (sRows - 1) div kSolidChunk
+      repeat with tCX = 0 to (sCols - 1) div kSolidChunk
+         -- runs of wall cells along each row; a run with the same ends as the one above joins it
+         put empty into tRects
+         put 0 into tK
+         put empty into tOpen
+         put tCZ * kSolidChunk into tR0
+         put min(sRows - 1, tR0 + kSolidChunk - 1) into tR1
+         put tCX * kSolidChunk into tC0
+         put min(sCols - 1, tC0 + kSolidChunk - 1) into tC1
+         repeat with tR = tR0 to tR1
+            put empty into tNew
+            put tC0 into tC
+            repeat while tC <= tC1
+               if tShell[tR * sCols + tC] is not true then
+                  add 1 to tC
+                  next repeat
+               end if
+               put tC into tA
+               repeat while tC <= tC1 and tShell[tR * sCols + tC] is true
+                  add 1 to tC
+               end repeat
+               put tA & comma & (tC - 1) into tRun
+               if tOpen[tRun] is not empty then
+                  put tR into item 4 of tRects[tOpen[tRun]]
+                  put tOpen[tRun] into tNew[tRun]
+               else
+                  add 1 to tK
+                  put tA & comma & tR & comma & (tC - 1) & comma & tR into tRects[tK]
+                  put tK into tNew[tRun]
+               end if
+            end repeat
+            put tNew into tOpen
+         end repeat
+         if tK = 0 then next repeat
+         put "uDead.S" & tCX & "x" & tCZ into tName
+         put (tC0 + kSolidChunk / 2) * kCellM into tOX
+         put (tR0 + kSolidChunk / 2) * kCellM into tOZ
+         put Mesh.New() into tMesh
+         put 0 into tV
+         repeat with tN = 1 to tK
+            put tRects[tN] into tRect
+            put (item 1 of tRect * kCellM - tOX) * kM into tX0
+            put ((item 3 of tRect + 1) * kCellM - tOX) * kM into tX1
+            put (item 2 of tRect * kCellM - tOZ) * kM into tZ0
+            put ((item 4 of tRect + 1) * kCellM - tOZ) * kM into tZ1
+            Mesh.AddVertex tMesh, tX0, tTop, tZ0
+            Mesh.AddVertex tMesh, tX1, tTop, tZ0
+            Mesh.AddVertex tMesh, tX1, 0, tZ0
+            Mesh.AddVertex tMesh, tX0, 0, tZ0
+            Mesh.AddVertex tMesh, tX0, tTop, tZ1
+            Mesh.AddVertex tMesh, tX1, tTop, tZ1
+            Mesh.AddVertex tMesh, tX1, 0, tZ1
+            Mesh.AddVertex tMesh, tX0, 0, tZ1
+            Mesh.AddFace tMesh, (tV + 1) && (tV + 2) && (tV + 3) && (tV + 4)
+            Mesh.AddFace tMesh, (tV + 5) && (tV + 8) && (tV + 7) && (tV + 6)
+            Mesh.AddFace tMesh, (tV + 1) && (tV + 5) && (tV + 6) && (tV + 2)
+            Mesh.AddFace tMesh, (tV + 4) && (tV + 3) && (tV + 7) && (tV + 8)
+            Mesh.AddFace tMesh, (tV + 1) && (tV + 4) && (tV + 8) && (tV + 5)
+            Mesh.AddFace tMesh, (tV + 2) && (tV + 6) && (tV + 7) && (tV + 3)
+            add 8 to tV
+         end repeat
+         add tK to sSolidBoxes
+         Mesh.Define tName, tMesh
+         put tName & cr after sSolidList
+         put tOX & comma & tOZ into sSolidAt[tName]
+      end repeat
+   end repeat
+   delete the last char of sSolidList
+end uDead.BuildSolids
+
+-- show the wall chunks near you, drop the far ones. Hiding off: the wire outline, as always.
+-- Hiding on (the player's Screen page, or Cull.SetMode 1 2 3): the solid boxes instead (hl-01), so the
+-- walls hide their far side and what stands behind them, in both engines.
 on uDead.ShowChunks
-   local tName, tDX, tDZ, tNear
-   repeat for each line tName in sChunkList
-      put item 1 of sChunkAt[tName] - sPX into tDX
-      put item 2 of sChunkAt[tName] - sPZ into tDZ
+   local tName, tDX, tDZ, tNear, tSolid, tList, tAt
+   put (Cull.Mode() >= 1 and sSolidList is not empty) into tSolid
+   if tSolid is not (sWallsSolid is true) then
+      repeat for each key tName in sChunkKey
+         if sChunkKey[tName] is not empty then Entity.Kill sChunkKey[tName]
+      end repeat
+      put empty into sChunkKey
+      put tSolid into sWallsSolid
+   end if
+   if tSolid then
+      put sSolidList into tList
+      put sSolidAt into tAt
+   else
+      put sChunkList into tList
+      put sChunkAt into tAt
+   end if
+   repeat for each line tName in tList
+      put item 1 of tAt[tName] - sPX into tDX
+      put item 2 of tAt[tName] - sPZ into tDZ
       put (tDX * tDX + tDZ * tDZ < kSeeChunks * kSeeChunks) into tNear
       if tNear and sChunkKey[tName] is empty then
-         put Entity.Spawn(tName, item 1 of sChunkAt[tName] * kM, 0, item 2 of sChunkAt[tName] * kM, "#3F6FB0") into sChunkKey[tName]
+         put Entity.Spawn(tName, item 1 of tAt[tName] * kM, 0, item 2 of tAt[tName] * kM, "#3F6FB0") into sChunkKey[tName]
       else if not tNear and sChunkKey[tName] is not empty then
          Entity.Kill sChunkKey[tName]
          put empty into sChunkKey[tName]
