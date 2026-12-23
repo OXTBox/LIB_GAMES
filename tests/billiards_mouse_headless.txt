@@ -1,0 +1,77 @@
+-- tg-06 (22 Dec 2026): Nine Ball and Bank Shot Bounce, where the mouse points on the table (XX.ScreenToTable), on the xt3d edition's
+-- real camera, both views: table points shown on the screen and read back; the same answers as the old solver (XX.Newton) where that
+-- finds one; far off the table = empty, and quick (it took over 1000 projections a step). Run:
+--   cd ~/projects/OXT-BEYOND/tests && python3 -I oxt_headless.py --engine both ~/projects/LIB_GAMES/tests/billiards_mouse_headless.txt
+local tT, tG, tGame, tX, tS, tView, tU, tV, tXY, tR, tOld, tBad, tN, tSX, tSY, tDiff, tMs, tErr, tCorners
+put $HOME & "/projects/xt3D_Raylib_Livecode_Bridge/testbench/" into tT
+start using stack (tT & "vibe_engine_xt3d.livecodescript")
+repeat for each word tGame in "NineBall,NB BankShotBounce,BS"
+   put item 2 of tGame into tX
+   put item 1 of tGame into tG
+   create invisible stack ("Bench" & tG)
+   set the fileName of stack ("Bench" & tG) to tT & tG & ".livecode"
+   set the script of card 1 of stack ("Bench" & tG) to textDecode(url ("binfile:" & $HOME & "/projects/LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_" & tG & ".livecodescript"), "UTF-8")
+   put ck(tG & " compiles", the result, empty) & return after tLog
+   put the long id of card 1 of stack ("Bench" & tG) into tS
+   set the defaultStack to ("Bench" & tG)
+   try
+      dispatch (tX & ".TestKeys") to tS with "0"
+      Vibe.Begin "0,0,720,540"
+      dispatch "Game.OnStart" to tS
+      Vibe.Go
+      game.update
+      dispatch (tX & ".TestKeys") to tS with "32"
+      game.update
+      dispatch (tX & ".TestKeys") to tS with "0"
+      game.update
+      repeat for each word tView in "first other"
+         if tView is "other" then
+            dispatch (tX & ".TestKeys") to tS with "99"
+            game.update
+            dispatch (tX & ".TestKeys") to tS with "0"
+            game.update
+         end if
+         put 0 into tBad
+         put 0 into tN
+         repeat for each item tU in "20,300,600,800"
+            repeat for each item tV in "20,150,300,460"
+               put value("Camera.WorldToScreen(" & tX & ".WX(" & tU & "), -20, " & tX & ".WZ(" & tV & "))", tS) into tXY
+               if tXY is empty then next repeat
+               put value(tX & ".ScreenToTable(" & tXY & ")", tS) into tR
+               add 1 to tN
+               if tR is empty or abs(item 1 of tR - tU) > 0.5 or abs(item 2 of tR - tV) > 0.5 then add 1 to tBad
+            end repeat
+         end repeat
+         put ck(tG && tView && "view: table points read back (" & tN & ")", tBad & "/" & (tN >= 12), "0/true") & return after tLog
+         put 0 into tDiff
+         put 0 into tN
+         repeat with tSX = 40 to 680 step 160
+            repeat with tSY = 30 to 510 step 120
+               put value(tX & ".Newton(" & tSX & "," & tSY & ",410,240)", tS) into tOld
+               if tOld is empty then next repeat
+               put value(tX & ".ScreenToTable(" & tSX & "," & tSY & ")", tS) into tR
+               -- compared on the screen (a pixel far away is many table units); 2 pixels is what the old solver allowed itself
+               put value("Camera.WorldToScreen(" & tX & ".WX(" & item 1 of tR & "), -20, " & tX & ".WZ(" & item 2 of tR & "))", tS) into tXY
+               add 1 to tN
+               if tXY is empty or abs(item 1 of tXY - tSX) > 2 or abs(item 2 of tXY - tSY) > 2 then add 1 to tDiff
+            end repeat
+         end repeat
+         put ck(tG && tView && "view: where the old solver answers, so does this (" & tN & ")", tDiff & "/" & (tN > 5), "0/true") & return after tLog
+         put value(tX & ".ByCorners(300,300)", tS) into tCorners
+         put ck(tG && tView && "view: the four corners answer", tCorners is not empty, true) & return after tLog
+         put the milliseconds into tMs
+         repeat 100 times
+            get value(tX & ".ScreenToTable(-3000,-3000)", tS)
+         end repeat
+         put it into tR
+         put (the milliseconds - tMs) / 100 into tMs
+         put "INFO" && tG && tView && "view: off the table" && tMs && "ms" & return after tLog
+         put ck(tG && tView && "view: far off the table: empty, under 3 ms", (tR is empty) & "/" & (tMs < 3), "true/true") & return after tLog
+      end repeat
+   catch tErr
+      put "FAIL" && tG && "threw:" && line 1 to 4 of tErr & return after tLog
+   end try
+   delete stack ("Bench" & tG)
+end repeat
+stop using stack "VibeEngineXt3d"
+return tLog
