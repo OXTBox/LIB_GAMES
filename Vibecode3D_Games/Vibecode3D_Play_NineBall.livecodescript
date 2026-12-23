@@ -454,9 +454,15 @@ end NB.MouseTable
 
 -- screen pixels -> the table point under them at the balls' height. Newton's method on
 -- Camera.WorldToScreen, so it needs nothing more from the engine (both engines have it).
+-- The table is flat, so four of its corners say where every point of it shows (a four-corner mapping): four
+-- Camera.WorldToScreen calls, right at once, on the table or off it. Before (22 Dec 2026): Newton's method alone; with the
+-- mouse off the table it tried every start in vain, over 1000 calls a step. It is still here for a corner behind the camera.
 function NB.ScreenToTable pSX, pSY
    local tStarts, tStart, tT
    if pSX is not a number or pSY is not a number then return empty
+   put NB.ByCorners(pSX, pSY) into tT
+   if tT is "off" then return empty
+   if tT is not empty then return tT
    put "410,240 410,60 410,420 100,240 720,240" into tStarts
    if sOnTable[0] then put sX[0] & comma & sY[0] && tStarts into tStarts
    repeat for each word tStart in tStarts
@@ -465,6 +471,50 @@ function NB.ScreenToTable pSX, pSY
    end repeat
    return empty
 end NB.ScreenToTable
+
+-- the table point at pSX,pSY from the table's four corners; "off" when it is far from the table; empty when it can't say
+function NB.ByCorners pSX, pSY
+   local x0, y0, x1, y1, x2, y2, x3, y3, tC, tErr, dx1, dy1, dx2, dy2, tDX, tDY, tDet, tG, tH, a11, a12, a21, a22, tU, tV
+   try
+      put Camera.WorldToScreen(NB.WX(0), -kR, NB.WZ(0)) & comma & Camera.WorldToScreen(NB.WX(kW), -kR, NB.WZ(0)) into tC
+      put comma & Camera.WorldToScreen(NB.WX(kW), -kR, NB.WZ(kH)) & comma & Camera.WorldToScreen(NB.WX(0), -kR, NB.WZ(kH)) after tC
+   catch tErr
+      return empty
+   end try
+   repeat for each item x0 in tC
+      if x0 is not a number then return empty      -- a corner behind the camera
+   end repeat
+   if the number of items of tC is not 8 then return empty
+   put item 1 of tC into x0
+   put item 2 of tC into y0
+   put item 3 of tC into x1
+   put item 4 of tC into y1
+   put item 5 of tC into x2
+   put item 6 of tC into y2
+   put item 7 of tC into x3
+   put item 8 of tC into y3
+   put x1 - x2 into dx1
+   put y1 - y2 into dy1
+   put x3 - x2 into dx2
+   put y3 - y2 into dy2
+   put x0 - x1 + x2 - x3 into tDX
+   put y0 - y1 + y2 - y3 into tDY
+   put dx1 * dy2 - dx2 * dy1 into tDet
+   if abs(tDet) < 0.000001 then return empty
+   put (tDX * dy2 - dx2 * tDY) / tDet into tG
+   put (dx1 * tDY - tDX * dy1) / tDet into tH
+   put x1 - x0 + tG * (x1 - pSX) into a11
+   put x3 - x0 + tH * (x3 - pSX) into a12
+   put y1 - y0 + tG * (y1 - pSY) into a21
+   put y3 - y0 + tH * (y3 - pSY) into a22
+   put a11 * a22 - a12 * a21 into tDet
+   if abs(tDet) < 0.000001 then return "off"
+   put ((pSX - x0) * a22 - a12 * (pSY - y0)) / tDet into tU
+   put (a11 * (pSY - y0) - (pSX - x0) * a21) / tDet into tV
+   if tG * tU + tH * tV + 1 <= 0 then return "off"      -- above the horizon
+   if tU < -1 or tU > 2 or tV < -1 or tV > 2 then return "off"
+   return round(tU * kW, 2) & comma & round(tV * kH, 2)
+end NB.ByCorners
 
 -- from the table point pX,pY toward the one that shows at pSX,pSY; empty if it gets lost
 function NB.Newton pSX, pSY, pX, pY
