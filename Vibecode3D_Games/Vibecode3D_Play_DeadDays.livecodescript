@@ -87,6 +87,8 @@ function DD.FindTool pFile
       repeat 8 times
          delete item -1 of tPath
          if tPath is empty then exit repeat
+         put tPath & "/LIB_DATA/Tools/" & pFile into tTry
+         if there is a file tTry then return tTry
          put tPath & "/LIB_EDITOR/iGame3D_XT/Tools/" & pFile into tTry
          if there is a file tTry then return tTry
       end repeat
