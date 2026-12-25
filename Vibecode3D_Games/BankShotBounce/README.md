@@ -7,7 +7,7 @@ games bench). Game: `../Vibecode3D_Play_BankShotBounce.livecodescript` (prefix `
 - **Concept and levels:** Spark (the local model), 19 Nov 2026:
   `LIB_SPARK/arcade/out/285_Bank_Shot_Bounce/1_concept.md` and `2_levels.md`
   (LIB_SPARK branch `bank-shot-bounce`).
-- **Table physics: Jim Hurley** (jhurley@infs.net), from Scott Rossi's "nine ball" stack, as
+- **Table physics: Jim Hurley**, from Scott Rossi's "nine ball" stack, as
   rewritten in the Nine Ball game (LIB_GAMES branch `nine-ball`): the equal-mass collision
   (`resetVel`), the cushions, the cloth, the pockets, "every ball stopped". His name is in the
   script header, on the title screen and on the credit line.
