@@ -3,7 +3,7 @@
 ## SCOTT ROSSI'S NINE BALL, WITH JIM HURLEY'S TABLE PHYSICS, rewritten for Vibecode3D (XT)
 ## and xt3d (xRay). The original stack "nine ball" is from Scott Rossi's collection; its
 ## physics (ball-to-ball collisions, cushions, friction, pockets, scratch) are Jim Hurley's
-## (jhurley@infs.net, the stack's About box). Source: LIB_GENERICA/Data/Example scriptBlocks
+## (the stack's About box). Source: LIB_GENERICA/Data/Example scriptBlocks
 ## Math.txt (resetVel, theLineAngle, theDist), Update.txt (startStroke, doInit, doMove,
 ## AllStopped), Mouse.txt (the Ball0 drag-to-aim script). Claude rewrote it for the engines
 ## on 19 Nov 2026 and added the nine ball rules. Notes: NineBall/README.md.

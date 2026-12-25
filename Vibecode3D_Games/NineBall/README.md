@@ -8,7 +8,7 @@ Game: `../Vibecode3D_Play_NineBall.livecodescript` (prefix `NB.`). Rewritten by 
 
 - **Scott Rossi**: the original "nine ball" stack (from his collection): the table, the rack,
   dragging out from the cue ball to aim and set the power, the aim line and its long extension.
-- **Jim Hurley** (jhurley@infs.net, the stack's About box): the physics: equal-mass elastic
+- **Jim Hurley** (the stack's About box): the physics: equal-mass elastic
   collisions (`resetVel`), cushions, the cloth (`tableFriction`), pockets, the scratch.
 - Both names are in the script header, on the title screen and on a credit line under every game.
 
